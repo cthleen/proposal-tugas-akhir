@@ -1,0 +1,27 @@
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.launch.log
+
+# Rahasia
+.env*
+*.token
+
+# Paper: salinan PDF pihak lain (hak cipta, besar). paper/README.md tetap masuk.
+paper/**/*.pdf
+
+# Data besar (CT dan label, ±46 GB). manifest.csv, case_stats.csv, dan README tetap masuk.
+dataset/image/
+dataset/segmentation/
+*.nii
+*.nii.gz
+
+# Hasil nnU-Net dan model (tetap di server; path-nya dicatat di run.json)
+nnUNet_raw/
+nnUNet_preprocessed/
+nnUNet_results/
+predictions/
+*.pth
+*.npz
+*.pkl
