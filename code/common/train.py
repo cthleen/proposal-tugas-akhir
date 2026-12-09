@@ -1,6 +1,9 @@
 """Latih satu skenario dengan nnU-Net dan catat hasilnya ke results/<skenario>/<datetime>/.
 
-    python -m common.train <skenario> [--dry-run] [--resume | --overwrite]
+    python -m common.train <skenario> [--dry-run] [--resume | --overwrite] [--wandb [--wandb-project P] [--wandb-entity E]]
+
+--wandb menyalakan logger W&B bawaan nnU-Net 2.8.1 (env nnUNet_wandb_enabled/nnUNet_wandb_project; WANDB_MODE=offline
+dihormati). Data run W&B disimpan di folder fold nnU-Net, jadi --resume melanjutkan run W&B yang sama.
 
 Syarat (server): variabel lingkungan nnUNet_raw, nnUNet_preprocessed, nnUNet_results; dataset sudah
 diplan/dipreprocess dengan splits_final.json (code/0_setup). Uji mandiri: python -m common.train
@@ -64,10 +67,12 @@ def check_ready(scenario):
     return problems
 
 
-def run(scenario, resume=False, dry_run=False, overwrite=False):
+def run(scenario, resume=False, dry_run=False, overwrite=False, wandb_project=None, wandb_entity=None):
     cmd = train_cmd(scenario, resume)
     if dry_run:
         print(" ".join(cmd))
+        if wandb_project:
+            print(f"W&B: project={wandb_project} entity={wandb_entity or '(default)'} mode={os.environ.get('WANDB_MODE', 'online')}")
         return 0
     problems = check_ready(scenario)
     if problems:
@@ -88,13 +93,19 @@ def run(scenario, resume=False, dry_run=False, overwrite=False):
     cfg = {"scenario": scenario, "s_code": s["s"], "dataset": dataset_name(s["dataset"]), "trainer": s["trainer"],
            "epochs": epochs_of(s["trainer"]), "plans": config.PLANS, "configuration": config.NNUNET_CONFIG,
            "fold": config.FOLD, "seed_split": config.SEED, "nnunetv2_pinned": config.NNUNET_VERSION, "resume": resume,
-           "command": " ".join(cmd),
+           "command": " ".join(cmd), "wandb_project": wandb_project, "wandb_entity": wandb_entity,
            "split_sha256": {f: data.sha256(config.SPLITS / f) for f in ("split.json", "labeled_25.json")
                             if (config.SPLITS / f).exists()}}
     out = runlog.new_run(scenario, cfg)
+    env = config.child_env()
+    if wandb_project:
+        env.update({"nnUNet_wandb_enabled": "1", "nnUNet_wandb_project": wandb_project,
+                    "nnUNet_wandb_mode": os.environ.get("WANDB_MODE", "online"), "WANDB_NAME": f"{scenario}_{out.name}"})
+        if wandb_entity:
+            env["WANDB_ENTITY"] = wandb_entity
     try:
         with open(out / "stdout.log", "w", encoding="utf-8") as log:
-            rc = subprocess.run(config.resolve(cmd), stdout=log, stderr=subprocess.STDOUT, env=config.child_env()).returncode
+            rc = subprocess.run(config.resolve(cmd), stdout=log, stderr=subprocess.STDOUT, env=env).returncode
     except BaseException:
         runlog.finish_run(out, "aborted")
         raise
@@ -137,5 +148,9 @@ if __name__ == "__main__":
         ap.add_argument("--dry-run", action="store_true")
         ap.add_argument("--resume", action="store_true")
         ap.add_argument("--overwrite", action="store_true", help="latih ulang dari nol walau model lama sudah ada")
+        ap.add_argument("--wandb", action="store_true", help="log ke W&B (logger bawaan nnU-Net)")
+        ap.add_argument("--wandb-project", default="kits23-ssl")
+        ap.add_argument("--wandb-entity", default=None)
         a = ap.parse_args()
-        sys.exit(run(a.scenario, a.resume, a.dry_run, a.overwrite))
+        sys.exit(run(a.scenario, a.resume, a.dry_run, a.overwrite,
+                     a.wandb_project if a.wandb else None, a.wandb_entity))
