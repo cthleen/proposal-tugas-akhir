@@ -81,6 +81,19 @@ def u_score(probs):
 SCORE_FIELDS = ["case_id", "u", "u_KM", "u_M", "u_T", "U_KM", "F_KM", "U_M", "F_M", "U_T", "F_T"]
 
 
+BIG = 250e6                      # voxel setelah resample ke spacing plans (sama dengan ~/nnunet/preprocess_resume.py)
+TARGET_SPACING = (1.0, 0.78125, 0.78125)
+
+
+def resampled_voxels(image_file):
+    import nibabel as nib
+    img = nib.load(str(image_file))
+    n = 1.0
+    for s, z, t in zip(img.shape[:3], img.header.get_zooms()[:3], TARGET_SPACING):
+        n *= s * z / t
+    return n
+
+
 def predict(part, batch=16):
     """Prediksi per batch (TTA mati, probabilitas), hitung u, hapus probabilitas. Bisa dilanjutkan bila terputus."""
     import numpy as np
@@ -90,14 +103,20 @@ def predict(part, batch=16):
     todo = [c for c in ids_of(part) if not (c in scores and (pdir / f"{c}.nii.gz").exists())]
     print(f"{part}: {len(ids_of(part))} CT, sudah {len(ids_of(part)) - len(todo)}, sisa {len(todo)}", flush=True)
     src = Path(os.environ["nnUNet_raw"]) / "_pred_inputs" / part
-    for b in range(0, len(todo), batch):
-        ids = todo[b:b + batch]
+    # CT besar (> BIG voxel setelah resample, mis. kits23_00223/00412) dikerjakan sendiri-sendiri dengan 1 proses
+    # ekspor: dengan 2 proses, ekspor probabilitas kits23_00412 kena OOM kernel (2026-12-11 03:16).
+    big = [c for c in todo if resampled_voxels(src / f"{c}_0000.nii.gz") > BIG]
+    small = [c for c in todo if c not in big]
+    batches = [(small[b:b + batch], 2) for b in range(0, len(small), batch)] + [([c], 1) for c in big]
+    print(f"{part}: {len(small)} CT kecil (2 proses), {len(big)} CT besar satu per satu (1 proses): {big}", flush=True)
+    n_done = 0
+    for ids, nproc in batches:
         tmp = pdir / "_in"
         shutil.rmtree(tmp, ignore_errors=True)
         tmp.mkdir()
         for c in ids:
             os.link(src / f"{c}_0000.nii.gz", tmp / f"{c}_0000.nii.gz")
-        cmd = infer.predict_cmd(SCENARIO, tmp, pdir, "unlabeled", tta=False, probs=True) + ["-npp", "2", "-nps", "2"]
+        cmd = infer.predict_cmd(SCENARIO, tmp, pdir, "unlabeled", tta=False, probs=True) + ["-npp", str(nproc), "-nps", str(nproc)]
         rc = subprocess.run(config.resolve(cmd), env=config.child_env()).returncode
         if rc:
             raise SystemExit(f"nnUNetv2_predict gagal (exit {rc}) pada batch {ids}")
@@ -108,7 +127,8 @@ def predict(part, batch=16):
             (pdir / f"{c}.pkl").unlink(missing_ok=True)
         shutil.rmtree(tmp, ignore_errors=True)
         write_csv(scores_csv, [scores[c] for c in ids_of(part) if c in scores], SCORE_FIELDS)
-        print(f"{part}: {min(b + batch, len(todo))}/{len(todo)} selesai", flush=True)
+        n_done += len(ids)
+        print(f"{part}: {n_done}/{len(todo)} selesai", flush=True)
     runlog.add_info(run_dir(), **{f"path_pred_{part}_notta": str(pdir)})
     return 0
 

@@ -16,5 +16,7 @@
   },
   "gpu": "NVIDIA GeForce RTX 5090, 32607 MiB",
   "returncode": 0,
-  "path_fold_dir": "/home/kcv-5090/nnunet/results/Dataset502_KiTS23_25persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0"
+  "path_fold_dir": "/home/kcv-5090/nnunet/results/Dataset502_KiTS23_25persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0",
+  "path_pred_val_notta": "/home/kcv-5090/nnunet/predictions/2_25persen/20261210-171347/val_notta",
+  "path_pred_unlabeled_notta": "/home/kcv-5090/nnunet/predictions/2_25persen/20261210-171347/unlabeled_notta"
 }
