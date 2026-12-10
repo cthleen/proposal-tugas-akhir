@@ -1,0 +1,20 @@
+{
+  "scenario": "1b_100persen_500ep",
+  "run_id": "20261210-202852",
+  "status": "failed",
+  "final": false,
+  "started": "2026-12-10T20:28:52",
+  "finished": "2026-12-10T23:45:17",
+  "duration_s": 11786,
+  "host": "kcv-5090",
+  "python": "3.12.16",
+  "versions": {
+    "nnunetv2": "2.8.1",
+    "torch": "2.11.0+cu128",
+    "nibabel": "5.5.0",
+    "numpy": "2.5.5"
+  },
+  "gpu": "NVIDIA GeForce RTX 5090, 32607 MiB",
+  "returncode": 1,
+  "path_fold_dir": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0"
+}

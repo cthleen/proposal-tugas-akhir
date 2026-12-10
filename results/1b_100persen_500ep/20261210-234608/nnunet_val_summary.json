@@ -1,0 +1,2674 @@
+{
+    "foreground_mean": {
+        "Dice": 0.8472641009975305,
+        "FN": 7638.908675799085,
+        "FP": 14799.808219178083,
+        "IoU": 0.7805235511060804,
+        "TN": 43401904.831050225,
+        "TP": 157545.32876712328,
+        "n_pred": 172345.13698630137,
+        "n_ref": 165184.2374429224
+    },
+    "mean": {
+        "(1, 2, 3)": {
+            "Dice": 0.9606018835578394,
+            "FN": 9370.547945205479,
+            "FP": 19002.95890410959,
+            "IoU": 0.9287990445454646,
+            "TN": 43201448.61643836,
+            "TP": 352066.7534246575,
+            "n_pred": 371069.7123287671,
+            "n_ref": 361437.30136986304
+        },
+        "(2, 3)": {
+            "Dice": 0.8137071712214983,
+            "FN": 7228.123287671233,
+            "FP": 11770.410958904109,
+            "IoU": 0.7305073161285122,
+            "TN": 43499492.7260274,
+            "TP": 63397.61643835616,
+            "n_pred": 75168.02739726027,
+            "n_ref": 70625.7397260274
+        },
+        "2": {
+            "Dice": 0.767483248213254,
+            "FN": 6318.054794520548,
+            "FP": 13626.054794520547,
+            "IoU": 0.6822642926442646,
+            "TN": 43504773.15068493,
+            "TP": 57171.61643835616,
+            "n_pred": 70797.67123287672,
+            "n_ref": 63489.67123287671
+        }
+    },
+    "metric_per_case": [
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9845584182970515,
+                    "FN": 2806,
+                    "FP": 6160,
+                    "IoU": 0.9695864696085182,
+                    "TN": 27754605,
+                    "TP": 285837,
+                    "n_pred": 291997,
+                    "n_ref": 288643
+                },
+                "(2, 3)": {
+                    "Dice": 0.0,
+                    "FN": 1935,
+                    "FP": 331,
+                    "IoU": 0.0,
+                    "TN": 28047142,
+                    "TP": 0,
+                    "n_pred": 331,
+                    "n_ref": 1935
+                },
+                "2": {
+                    "Dice": 0.0,
+                    "FN": 1935,
+                    "FP": 245,
+                    "IoU": 0.0,
+                    "TN": 28047228,
+                    "TP": 0,
+                    "n_pred": 245,
+                    "n_ref": 1935
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00023.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00023.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.7723038864760814,
+                    "FN": 38778,
+                    "FP": 75724,
+                    "IoU": 0.6290676316139001,
+                    "TN": 25381425,
+                    "TP": 194185,
+                    "n_pred": 269909,
+                    "n_ref": 232963
+                },
+                "(2, 3)": {
+                    "Dice": 0.47513738772392955,
+                    "FN": 38388,
+                    "FP": 56451,
+                    "IoU": 0.3115935717085493,
+                    "TN": 25552346,
+                    "TP": 42927,
+                    "n_pred": 99378,
+                    "n_ref": 81315
+                },
+                "2": {
+                    "Dice": 0.43094596178642597,
+                    "FN": 44296,
+                    "FP": 52796,
+                    "IoU": 0.27465335883337316,
+                    "TN": 25556256,
+                    "TP": 36764,
+                    "n_pred": 89560,
+                    "n_ref": 81060
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00028.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00028.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9738440076241133,
+                    "FN": 10696,
+                    "FP": 25340,
+                    "IoU": 0.9490214108376893,
+                    "TN": 110180027,
+                    "TP": 670849,
+                    "n_pred": 696189,
+                    "n_ref": 681545
+                },
+                "(2, 3)": {
+                    "Dice": 0.7831675592960979,
+                    "FN": 2501,
+                    "FP": 333,
+                    "IoU": 0.6436116700201208,
+                    "TN": 110878960,
+                    "TP": 5118,
+                    "n_pred": 5451,
+                    "n_ref": 7619
+                },
+                "2": {
+                    "Dice": 0.7384689688481043,
+                    "FN": 3032,
+                    "FP": 217,
+                    "IoU": 0.585375191424196,
+                    "TN": 110879076,
+                    "TP": 4587,
+                    "n_pred": 4804,
+                    "n_ref": 7619
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00033.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00033.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9890535166563806,
+                    "FN": 1343,
+                    "FP": 1016,
+                    "IoU": 0.9783440893776795,
+                    "TN": 25581181,
+                    "TP": 106572,
+                    "n_pred": 107588,
+                    "n_ref": 107915
+                },
+                "(2, 3)": {
+                    "Dice": 0.9123407491918616,
+                    "FN": 311,
+                    "FP": 611,
+                    "IoU": 0.8388111888111888,
+                    "TN": 25684392,
+                    "TP": 4798,
+                    "n_pred": 5409,
+                    "n_ref": 5109
+                },
+                "2": {
+                    "Dice": 0.9190540280715247,
+                    "FN": 329,
+                    "FP": 513,
+                    "IoU": 0.8502312344361437,
+                    "TN": 25684490,
+                    "TP": 4780,
+                    "n_pred": 5293,
+                    "n_ref": 5109
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00035.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00035.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9733354858871953,
+                    "FN": 13863,
+                    "FP": 4140,
+                    "IoU": 0.9480560324307169,
+                    "TN": 42382887,
+                    "TP": 328582,
+                    "n_pred": 332722,
+                    "n_ref": 342445
+                },
+                "(2, 3)": {
+                    "Dice": 0.8891113415084672,
+                    "FN": 3760,
+                    "FP": 5545,
+                    "IoU": 0.8003604454075394,
+                    "TN": 42682863,
+                    "TP": 37304,
+                    "n_pred": 42849,
+                    "n_ref": 41064
+                },
+                "2": {
+                    "Dice": 0.8922139894012421,
+                    "FN": 3856,
+                    "FP": 5134,
+                    "IoU": 0.8054028312913979,
+                    "TN": 42683274,
+                    "TP": 37208,
+                    "n_pred": 42342,
+                    "n_ref": 41064
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00036.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00036.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9796069907648731,
+                    "FN": 5106,
+                    "FP": 3188,
+                    "IoU": 0.960029108293454,
+                    "TN": 17618291,
+                    "TP": 199207,
+                    "n_pred": 202395,
+                    "n_ref": 204313
+                },
+                "(2, 3)": {
+                    "Dice": 0.8890803743871639,
+                    "FN": 2323,
+                    "FP": 1410,
+                    "IoU": 0.800310259976463,
+                    "TN": 17807098,
+                    "TP": 14961,
+                    "n_pred": 16371,
+                    "n_ref": 17284
+                },
+                "2": {
+                    "Dice": 0.8749085053432879,
+                    "FN": 2027,
+                    "FP": 1391,
+                    "IoU": 0.7776332053867673,
+                    "TN": 17810421,
+                    "TP": 11953,
+                    "n_pred": 13344,
+                    "n_ref": 13980
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00051.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00051.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9636645149708661,
+                    "FN": 8555,
+                    "FP": 15734,
+                    "IoU": 0.929876983748921,
+                    "TN": 14595831,
+                    "TP": 322088,
+                    "n_pred": 337822,
+                    "n_ref": 330643
+                },
+                "(2, 3)": {
+                    "Dice": 0.9283922325413099,
+                    "FN": 8555,
+                    "FP": 15193,
+                    "IoU": 0.8663545195673461,
+                    "TN": 14764514,
+                    "TP": 153946,
+                    "n_pred": 169139,
+                    "n_ref": 162501
+                },
+                "2": {
+                    "Dice": 0.9302153338068613,
+                    "FN": 9275,
+                    "FP": 13715,
+                    "IoU": 0.8695351159940073,
+                    "TN": 14765992,
+                    "TP": 153226,
+                    "n_pred": 166941,
+                    "n_ref": 162501
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00070.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00070.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9607812811535115,
+                    "FN": 3109,
+                    "FP": 17938,
+                    "IoU": 0.9245226858692066,
+                    "TN": 37732028,
+                    "TP": 257805,
+                    "n_pred": 275743,
+                    "n_ref": 260914
+                },
+                "(2, 3)": {
+                    "Dice": 0.9598086917403605,
+                    "FN": 2776,
+                    "FP": 7409,
+                    "IoU": 0.9227232376573419,
+                    "TN": 37879081,
+                    "TP": 121614,
+                    "n_pred": 129023,
+                    "n_ref": 124390
+                },
+                "2": {
+                    "Dice": 0.9383681836818368,
+                    "FN": 2711,
+                    "FP": 12321,
+                    "IoU": 0.8838922960468385,
+                    "TN": 37881414,
+                    "TP": 114434,
+                    "n_pred": 126755,
+                    "n_ref": 117145
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00073.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00073.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9840215935899344,
+                    "FN": 2731,
+                    "FP": 4787,
+                    "IoU": 0.9685457755612642,
+                    "TN": 24402522,
+                    "TP": 231496,
+                    "n_pred": 236283,
+                    "n_ref": 234227
+                },
+                "(2, 3)": {
+                    "Dice": 0.8693009118541033,
+                    "FN": 516,
+                    "FP": 989,
+                    "IoU": 0.7688172043010753,
+                    "TN": 24635026,
+                    "TP": 5005,
+                    "n_pred": 5994,
+                    "n_ref": 5521
+                },
+                "2": {
+                    "Dice": 0.8732161323681489,
+                    "FN": 306,
+                    "FP": 920,
+                    "IoU": 0.7749632892804699,
+                    "TN": 24636088,
+                    "TP": 4222,
+                    "n_pred": 5142,
+                    "n_ref": 4528
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00083.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00083.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.6294978225133927,
+                    "FN": 1522,
+                    "FP": 214400,
+                    "IoU": 0.459319096937038,
+                    "TN": 12445704,
+                    "TP": 183430,
+                    "n_pred": 397830,
+                    "n_ref": 184952
+                },
+                "(2, 3)": {
+                    "Dice": 0.13661496214932461,
+                    "FN": 603,
+                    "FP": 185529,
+                    "IoU": 0.07331547660536299,
+                    "TN": 12644198,
+                    "TP": 14726,
+                    "n_pred": 200255,
+                    "n_ref": 15329
+                },
+                "2": {
+                    "Dice": 0.14319660012978838,
+                    "FN": 655,
+                    "FP": 174946,
+                    "IoU": 0.0771199579555906,
+                    "TN": 12654781,
+                    "TP": 14674,
+                    "n_pred": 189620,
+                    "n_ref": 15329
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00087.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00087.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9671294248990511,
+                    "FN": 10136,
+                    "FP": 12535,
+                    "IoU": 0.9363510281087516,
+                    "TN": 21663908,
+                    "TP": 333517,
+                    "n_pred": 346052,
+                    "n_ref": 343653
+                },
+                "(2, 3)": {
+                    "Dice": 0.9442201909487448,
+                    "FN": 8158,
+                    "FP": 13786,
+                    "IoU": 0.894334389475813,
+                    "TN": 21812422,
+                    "TP": 185730,
+                    "n_pred": 199516,
+                    "n_ref": 193888
+                },
+                "2": {
+                    "Dice": 0.943880890052356,
+                    "FN": 9280,
+                    "FP": 12672,
+                    "IoU": 0.893725793958172,
+                    "TN": 21813536,
+                    "TP": 184608,
+                    "n_pred": 197280,
+                    "n_ref": 193888
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00107.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00107.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.978224911064283,
+                    "FN": 6385,
+                    "FP": 2264,
+                    "IoU": 0.9573779216747239,
+                    "TN": 13166421,
+                    "TP": 194274,
+                    "n_pred": 196538,
+                    "n_ref": 200659
+                },
+                "(2, 3)": {
+                    "Dice": 0.9457767830420695,
+                    "FN": 6483,
+                    "FP": 1851,
+                    "IoU": 0.8971314308284783,
+                    "TN": 13288328,
+                    "TP": 72682,
+                    "n_pred": 74533,
+                    "n_ref": 79165
+                },
+                "2": {
+                    "Dice": 0.9405368492934811,
+                    "FN": 7545,
+                    "FP": 1511,
+                    "IoU": 0.8877485249640538,
+                    "TN": 13288668,
+                    "TP": 71620,
+                    "n_pred": 73131,
+                    "n_ref": 79165
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00108.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00108.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9696864154732906,
+                    "FN": 12805,
+                    "FP": 58042,
+                    "IoU": 0.941156585758045,
+                    "TN": 112304360,
+                    "TP": 1133145,
+                    "n_pred": 1191187,
+                    "n_ref": 1145950
+                },
+                "(2, 3)": {
+                    "Dice": 0.9367177520541311,
+                    "FN": 16865,
+                    "FP": 5478,
+                    "IoU": 0.8809681097034725,
+                    "TN": 113320646,
+                    "TP": 165363,
+                    "n_pred": 170841,
+                    "n_ref": 182228
+                },
+                "2": {
+                    "Dice": 0.9471905097824679,
+                    "FN": 13391,
+                    "FP": 4950,
+                    "IoU": 0.8996789244241699,
+                    "TN": 113325529,
+                    "TP": 164482,
+                    "n_pred": 169432,
+                    "n_ref": 177873
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00116.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00116.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9819041628288365,
+                    "FN": 10869,
+                    "FP": 2019,
+                    "IoU": 0.9644516036497236,
+                    "TN": 17725388,
+                    "TP": 349660,
+                    "n_pred": 351679,
+                    "n_ref": 360529
+                },
+                "(2, 3)": {
+                    "Dice": 0.9200818596841056,
+                    "FN": 5204,
+                    "FP": 3934,
+                    "IoU": 0.8519922254616132,
+                    "TN": 18026196,
+                    "TP": 52602,
+                    "n_pred": 56536,
+                    "n_ref": 57806
+                },
+                "2": {
+                    "Dice": 0.6022928646341904,
+                    "FN": 551,
+                    "FP": 21443,
+                    "IoU": 0.43091492444628443,
+                    "TN": 18049288,
+                    "TP": 16654,
+                    "n_pred": 38097,
+                    "n_ref": 17205
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00117.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00117.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9862478507751657,
+                    "FN": 2210,
+                    "FP": 2549,
+                    "IoU": 0.9728688136733425,
+                    "TN": 27874001,
+                    "TP": 170648,
+                    "n_pred": 173197,
+                    "n_ref": 172858
+                },
+                "(2, 3)": {
+                    "Dice": 0.9400777669768088,
+                    "FN": 929,
+                    "FP": 797,
+                    "IoU": 0.8869308876514903,
+                    "TN": 28034143,
+                    "TP": 13539,
+                    "n_pred": 14336,
+                    "n_ref": 14468
+                },
+                "2": {
+                    "Dice": 0.937493434184263,
+                    "FN": 1082,
+                    "FP": 703,
+                    "IoU": 0.8823413090765276,
+                    "TN": 28034237,
+                    "TP": 13386,
+                    "n_pred": 14089,
+                    "n_ref": 14468
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00126.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00126.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9787288518161666,
+                    "FN": 3329,
+                    "FP": 2985,
+                    "IoU": 0.9583437792761291,
+                    "TN": 15839210,
+                    "TP": 145260,
+                    "n_pred": 148245,
+                    "n_ref": 148589
+                },
+                "(2, 3)": {
+                    "Dice": 0.9331731423130979,
+                    "FN": 850,
+                    "FP": 2098,
+                    "IoU": 0.874718456504186,
+                    "TN": 15967253,
+                    "TP": 20583,
+                    "n_pred": 22681,
+                    "n_ref": 21433
+                },
+                "2": {
+                    "Dice": 0.862582988851309,
+                    "FN": 466,
+                    "FP": 5019,
+                    "IoU": 0.7583700440528635,
+                    "TN": 15968084,
+                    "TP": 17215,
+                    "n_pred": 22234,
+                    "n_ref": 17681
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00134.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00134.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9890073579305747,
+                    "FN": 2307,
+                    "FP": 1419,
+                    "IoU": 0.9782537644449633,
+                    "TN": 26305204,
+                    "TP": 167614,
+                    "n_pred": 169033,
+                    "n_ref": 169921
+                },
+                "(2, 3)": {
+                    "Dice": 0.8011402198995521,
+                    "FN": 671,
+                    "FP": 794,
+                    "IoU": 0.6682518115942029,
+                    "TN": 26472128,
+                    "TP": 2951,
+                    "n_pred": 3745,
+                    "n_ref": 3622
+                },
+                "2": {
+                    "Dice": 0.8024623803009576,
+                    "FN": 689,
+                    "FP": 755,
+                    "IoU": 0.6700936714644734,
+                    "TN": 26472167,
+                    "TP": 2933,
+                    "n_pred": 3688,
+                    "n_ref": 3622
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00136.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00136.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.7609686548850778,
+                    "FN": 5595,
+                    "FP": 139928,
+                    "IoU": 0.6141641677471014,
+                    "TN": 28196533,
+                    "TP": 231640,
+                    "n_pred": 371568,
+                    "n_ref": 237235
+                },
+                "(2, 3)": {
+                    "Dice": 0.3005031193399074,
+                    "FN": 710,
+                    "FP": 16669,
+                    "IoU": 0.17681887078438802,
+                    "TN": 28552584,
+                    "TP": 3733,
+                    "n_pred": 20402,
+                    "n_ref": 4443
+                },
+                "2": {
+                    "Dice": 0.2710694923607688,
+                    "FN": 455,
+                    "FP": 6940,
+                    "IoU": 0.15678449258836943,
+                    "TN": 28564926,
+                    "TP": 1375,
+                    "n_pred": 8315,
+                    "n_ref": 1830
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00137.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00137.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9854531096250149,
+                    "FN": 5745,
+                    "FP": 3539,
+                    "IoU": 0.9713233749706562,
+                    "TN": 19599196,
+                    "TP": 314464,
+                    "n_pred": 318003,
+                    "n_ref": 320209
+                },
+                "(2, 3)": {
+                    "Dice": 0.9274932994780646,
+                    "FN": 910,
+                    "FP": 1146,
+                    "IoU": 0.8647902143890569,
+                    "TN": 19907738,
+                    "TP": 13150,
+                    "n_pred": 14296,
+                    "n_ref": 14060
+                },
+                "2": {
+                    "Dice": 0.8961010353183053,
+                    "FN": 835,
+                    "FP": 1995,
+                    "IoU": 0.8117600106425436,
+                    "TN": 19907910,
+                    "TP": 12204,
+                    "n_pred": 14199,
+                    "n_ref": 13039
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00138.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00138.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9868875444655052,
+                    "FN": 2818,
+                    "FP": 717,
+                    "IoU": 0.9741145112512174,
+                    "TN": 9300621,
+                    "TP": 133028,
+                    "n_pred": 133745,
+                    "n_ref": 135846
+                },
+                "(2, 3)": {
+                    "Dice": 0.9549011698265429,
+                    "FN": 285,
+                    "FP": 274,
+                    "IoU": 0.9136946117029489,
+                    "TN": 9430707,
+                    "TP": 5918,
+                    "n_pred": 6192,
+                    "n_ref": 6203
+                },
+                "2": {
+                    "Dice": 0.9548397539656847,
+                    "FN": 304,
+                    "FP": 254,
+                    "IoU": 0.9135821588973208,
+                    "TN": 9430727,
+                    "TP": 5899,
+                    "n_pred": 6153,
+                    "n_ref": 6203
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00148.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00148.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9809259318567592,
+                    "FN": 1583,
+                    "FP": 2586,
+                    "IoU": 0.9625658845818854,
+                    "TN": 15355127,
+                    "TP": 107200,
+                    "n_pred": 109786,
+                    "n_ref": 108783
+                },
+                "(2, 3)": {
+                    "Dice": 0.9119939597166397,
+                    "FN": 2016,
+                    "FP": 1947,
+                    "IoU": 0.838225088786382,
+                    "TN": 15441999,
+                    "TP": 20534,
+                    "n_pred": 22481,
+                    "n_ref": 22550
+                },
+                "2": {
+                    "Dice": 0.614159672907252,
+                    "FN": 331,
+                    "FP": 10427,
+                    "IoU": 0.443167701863354,
+                    "TN": 15447176,
+                    "TP": 8562,
+                    "n_pred": 18989,
+                    "n_ref": 8893
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00161.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00161.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.98031929901144,
+                    "FN": 5364,
+                    "FP": 5727,
+                    "IoU": 0.9613983064120368,
+                    "TN": 26713513,
+                    "TP": 276228,
+                    "n_pred": 281955,
+                    "n_ref": 281592
+                },
+                "(2, 3)": {
+                    "Dice": 0.9316069375239555,
+                    "FN": 1173,
+                    "FP": 4537,
+                    "IoU": 0.8719702235476132,
+                    "TN": 26956233,
+                    "TP": 38889,
+                    "n_pred": 43426,
+                    "n_ref": 40062
+                },
+                "2": {
+                    "Dice": 0.934287337289549,
+                    "FN": 1411,
+                    "FP": 4026,
+                    "IoU": 0.8766784612592996,
+                    "TN": 26956744,
+                    "TP": 38651,
+                    "n_pred": 42677,
+                    "n_ref": 40062
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00166.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00166.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9803565261164296,
+                    "FN": 11266,
+                    "FP": 6138,
+                    "IoU": 0.961469916913697,
+                    "TN": 25500557,
+                    "TP": 434295,
+                    "n_pred": 440433,
+                    "n_ref": 445561
+                },
+                "(2, 3)": {
+                    "Dice": 0.9666838728707322,
+                    "FN": 10120,
+                    "FP": 7952,
+                    "IoU": 0.935516099566111,
+                    "TN": 25672000,
+                    "TP": 262184,
+                    "n_pred": 270136,
+                    "n_ref": 272304
+                },
+                "2": {
+                    "Dice": 0.9663835731866864,
+                    "FN": 10818,
+                    "FP": 7374,
+                    "IoU": 0.9349537682620728,
+                    "TN": 25672578,
+                    "TP": 261486,
+                    "n_pred": 268860,
+                    "n_ref": 272304
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00181.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00181.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9371824230260665,
+                    "FN": 3593,
+                    "FP": 32370,
+                    "IoU": 0.881790481574856,
+                    "TN": 37182361,
+                    "TP": 268268,
+                    "n_pred": 300638,
+                    "n_ref": 271861
+                },
+                "(2, 3)": {
+                    "Dice": 0.9266237745098039,
+                    "FN": 2487,
+                    "FP": 13799,
+                    "IoU": 0.8632795775652918,
+                    "TN": 37367473,
+                    "TP": 102833,
+                    "n_pred": 116632,
+                    "n_ref": 105320
+                },
+                "2": {
+                    "Dice": 0.9435311989320321,
+                    "FN": 2836,
+                    "FP": 9431,
+                    "IoU": 0.8930989708150692,
+                    "TN": 37371841,
+                    "TP": 102484,
+                    "n_pred": 111915,
+                    "n_ref": 105320
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00186.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00186.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9701596713721748,
+                    "FN": 9747,
+                    "FP": 8893,
+                    "IoU": 0.9420486306501807,
+                    "TN": 37951375,
+                    "TP": 303009,
+                    "n_pred": 311902,
+                    "n_ref": 312756
+                },
+                "(2, 3)": {
+                    "Dice": 0.9471355927770534,
+                    "FN": 3881,
+                    "FP": 10268,
+                    "IoU": 0.8995798378969183,
+                    "TN": 38132126,
+                    "TP": 126749,
+                    "n_pred": 137017,
+                    "n_ref": 130630
+                },
+                "2": {
+                    "Dice": 0.9487180449857519,
+                    "FN": 4284,
+                    "FP": 9375,
+                    "IoU": 0.90243919860005,
+                    "TN": 38133019,
+                    "TP": 126346,
+                    "n_pred": 135721,
+                    "n_ref": 130630
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00189.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00189.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9736509810804916,
+                    "FN": 10766,
+                    "FP": 14003,
+                    "IoU": 0.9486548563231496,
+                    "TN": 99918750,
+                    "TP": 457633,
+                    "n_pred": 471636,
+                    "n_ref": 468399
+                },
+                "(2, 3)": {
+                    "Dice": 0.9573072110836461,
+                    "FN": 3780,
+                    "FP": 6013,
+                    "IoU": 0.9181105127604776,
+                    "TN": 100281564,
+                    "TP": 109795,
+                    "n_pred": 115808,
+                    "n_ref": 113575
+                },
+                "2": {
+                    "Dice": 0.9590744681782752,
+                    "FN": 4065,
+                    "FP": 5281,
+                    "IoU": 0.9213670323753113,
+                    "TN": 100282296,
+                    "TP": 109510,
+                    "n_pred": 114791,
+                    "n_ref": 113575
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00202.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00202.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9911171673063585,
+                    "FN": 2683,
+                    "FP": 1300,
+                    "IoU": 0.982390754593524,
+                    "TN": 19434612,
+                    "TP": 222205,
+                    "n_pred": 223505,
+                    "n_ref": 224888
+                },
+                "(2, 3)": {
+                    "Dice": 0.9644546845595089,
+                    "FN": 681,
+                    "FP": 1340,
+                    "IoU": 0.9313495702979041,
+                    "TN": 19631361,
+                    "TP": 27418,
+                    "n_pred": 28758,
+                    "n_ref": 28099
+                },
+                "2": {
+                    "Dice": 0.9690076065805767,
+                    "FN": 710,
+                    "FP": 1042,
+                    "IoU": 0.9398785216704986,
+                    "TN": 19631659,
+                    "TP": 27389,
+                    "n_pred": 28431,
+                    "n_ref": 28099
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00204.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00204.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9800419865987979,
+                    "FN": 2590,
+                    "FP": 1574,
+                    "IoU": 0.9608650294640088,
+                    "TN": 24272991,
+                    "TP": 102237,
+                    "n_pred": 103811,
+                    "n_ref": 104827
+                },
+                "(2, 3)": {
+                    "Dice": 0.7780862879111491,
+                    "FN": 528,
+                    "FP": 1550,
+                    "IoU": 0.6367767872749519,
+                    "TN": 24373671,
+                    "TP": 3643,
+                    "n_pred": 5193,
+                    "n_ref": 4171
+                },
+                "2": {
+                    "Dice": 0.7580608278069975,
+                    "FN": 856,
+                    "FP": 1260,
+                    "IoU": 0.6103848278401768,
+                    "TN": 24373961,
+                    "TP": 3315,
+                    "n_pred": 4575,
+                    "n_ref": 4171
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00205.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00205.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9849480113231247,
+                    "FN": 7171,
+                    "FP": 2751,
+                    "IoU": 0.9703424280829288,
+                    "TN": 43443496,
+                    "TP": 324630,
+                    "n_pred": 327381,
+                    "n_ref": 331801
+                },
+                "(2, 3)": {
+                    "Dice": 0.9800482080785674,
+                    "FN": 6405,
+                    "FP": 1384,
+                    "IoU": 0.9608769903058918,
+                    "TN": 43578958,
+                    "TP": 191301,
+                    "n_pred": 192685,
+                    "n_ref": 197706
+                },
+                "2": {
+                    "Dice": 0.9789447749472593,
+                    "FN": 6987,
+                    "FP": 1217,
+                    "IoU": 0.9587579113526339,
+                    "TN": 43579125,
+                    "TP": 190719,
+                    "n_pred": 191936,
+                    "n_ref": 197706
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00219.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00219.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9775472489800291,
+                    "FN": 3579,
+                    "FP": 3966,
+                    "IoU": 0.9560806091086895,
+                    "TN": 26304752,
+                    "TP": 164247,
+                    "n_pred": 168213,
+                    "n_ref": 167826
+                },
+                "(2, 3)": {
+                    "Dice": 0.8872440756879365,
+                    "FN": 239,
+                    "FP": 3539,
+                    "IoU": 0.7973393412723957,
+                    "TN": 26457902,
+                    "TP": 14864,
+                    "n_pred": 18403,
+                    "n_ref": 15103
+                },
+                "2": {
+                    "Dice": 0.8976739965518284,
+                    "FN": 264,
+                    "FP": 3119,
+                    "IoU": 0.8143452968938646,
+                    "TN": 26458322,
+                    "TP": 14839,
+                    "n_pred": 17958,
+                    "n_ref": 15103
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00232.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00232.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.984041307652314,
+                    "FN": 3768,
+                    "FP": 4274,
+                    "IoU": 0.9685839739983749,
+                    "TN": 36444176,
+                    "TP": 247942,
+                    "n_pred": 252216,
+                    "n_ref": 251710
+                },
+                "(2, 3)": {
+                    "Dice": 0.46915351506456243,
+                    "FN": 631,
+                    "FP": 109,
+                    "IoU": 0.3064667291471415,
+                    "TN": 36699093,
+                    "TP": 327,
+                    "n_pred": 436,
+                    "n_ref": 958
+                },
+                "2": {
+                    "Dice": 0.347010550996483,
+                    "FN": 511,
+                    "FP": 46,
+                    "IoU": 0.2099290780141844,
+                    "TN": 36699455,
+                    "TP": 148,
+                    "n_pred": 194,
+                    "n_ref": 659
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00234.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00234.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8493220217352113,
+                    "FN": 5190,
+                    "FP": 80897,
+                    "IoU": 0.7381057409441177,
+                    "TN": 16448507,
+                    "TP": 242622,
+                    "n_pred": 323519,
+                    "n_ref": 247812
+                },
+                "(2, 3)": {
+                    "Dice": 0.7417976760082023,
+                    "FN": 13883,
+                    "FP": 64689,
+                    "IoU": 0.5895694689664539,
+                    "TN": 16585778,
+                    "TP": 112866,
+                    "n_pred": 177555,
+                    "n_ref": 126749
+                },
+                "2": {
+                    "Dice": 0.7465623066245213,
+                    "FN": 15151,
+                    "FP": 60618,
+                    "IoU": 0.5956118206514488,
+                    "TN": 16589849,
+                    "TP": 111598,
+                    "n_pred": 172216,
+                    "n_ref": 126749
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00236.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00236.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9779918341240982,
+                    "FN": 2641,
+                    "FP": 5342,
+                    "IoU": 0.9569315263600855,
+                    "TN": 13183988,
+                    "TP": 177373,
+                    "n_pred": 182715,
+                    "n_ref": 180014
+                },
+                "(2, 3)": {
+                    "Dice": 0.9549869659787139,
+                    "FN": 1388,
+                    "FP": 4034,
+                    "IoU": 0.9138517270965076,
+                    "TN": 13306406,
+                    "TP": 57516,
+                    "n_pred": 61550,
+                    "n_ref": 58904
+                },
+                "2": {
+                    "Dice": 0.9591982696964213,
+                    "FN": 1747,
+                    "FP": 2988,
+                    "IoU": 0.9215955755729236,
+                    "TN": 13308952,
+                    "TP": 55657,
+                    "n_pred": 58645,
+                    "n_ref": 57404
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00252.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00252.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9742511885660831,
+                    "FN": 7129,
+                    "FP": 5918,
+                    "IoU": 0.9497950937950937,
+                    "TN": 46926045,
+                    "TP": 246828,
+                    "n_pred": 252746,
+                    "n_ref": 253957
+                },
+                "(2, 3)": {
+                    "Dice": 0.9248549104338869,
+                    "FN": 1079,
+                    "FP": 1912,
+                    "IoU": 0.8602140486984157,
+                    "TN": 47164523,
+                    "TP": 18406,
+                    "n_pred": 20318,
+                    "n_ref": 19485
+                },
+                "2": {
+                    "Dice": 0.81622763769545,
+                    "FN": 4999,
+                    "FP": 1524,
+                    "IoU": 0.6895140178018945,
+                    "TN": 47164911,
+                    "TP": 14486,
+                    "n_pred": 16010,
+                    "n_ref": 19485
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00255.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00255.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9692477377578007,
+                    "FN": 2768,
+                    "FP": 5011,
+                    "IoU": 0.9403304491899853,
+                    "TN": 14025408,
+                    "TP": 122589,
+                    "n_pred": 127600,
+                    "n_ref": 125357
+                },
+                "(2, 3)": {
+                    "Dice": 0.9412034278905641,
+                    "FN": 786,
+                    "FP": 1780,
+                    "IoU": 0.8889369806094183,
+                    "TN": 14132672,
+                    "TP": 20538,
+                    "n_pred": 22318,
+                    "n_ref": 21324
+                },
+                "2": {
+                    "Dice": 0.9397051830718022,
+                    "FN": 549,
+                    "FP": 1987,
+                    "IoU": 0.8862678267109158,
+                    "TN": 14133478,
+                    "TP": 19762,
+                    "n_pred": 21749,
+                    "n_ref": 20311
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00260.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00260.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9756530753404907,
+                    "FN": 13051,
+                    "FP": 14475,
+                    "IoU": 0.95246351783093,
+                    "TN": 61811222,
+                    "TP": 551524,
+                    "n_pred": 565999,
+                    "n_ref": 564575
+                },
+                "(2, 3)": {
+                    "Dice": 0.9390983074541914,
+                    "FN": 3748,
+                    "FP": 2351,
+                    "IoU": 0.8851888106622492,
+                    "TN": 62337150,
+                    "TP": 47023,
+                    "n_pred": 49374,
+                    "n_ref": 50771
+                },
+                "2": {
+                    "Dice": 0.9449073699538872,
+                    "FN": 3901,
+                    "FP": 1547,
+                    "IoU": 0.8955681643919644,
+                    "TN": 62338104,
+                    "TP": 46720,
+                    "n_pred": 48267,
+                    "n_ref": 50621
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00273.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00273.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9855947654946788,
+                    "FN": 2039,
+                    "FP": 2417,
+                    "IoU": 0.9715986589672008,
+                    "TN": 24484642,
+                    "TP": 152438,
+                    "n_pred": 154855,
+                    "n_ref": 154477
+                },
+                "(2, 3)": {
+                    "Dice": 0.9194249201277955,
+                    "FN": 4096,
+                    "FP": 948,
+                    "IoU": 0.8508663000413932,
+                    "TN": 24607714,
+                    "TP": 28778,
+                    "n_pred": 29726,
+                    "n_ref": 32874
+                },
+                "2": {
+                    "Dice": 0.8792867198498358,
+                    "FN": 4366,
+                    "FP": 2065,
+                    "IoU": 0.7845777643787895,
+                    "TN": 24611683,
+                    "TP": 23422,
+                    "n_pred": 25487,
+                    "n_ref": 27788
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00275.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00275.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9676286573460459,
+                    "FN": 5965,
+                    "FP": 5392,
+                    "IoU": 0.9372874055749437,
+                    "TN": 10566808,
+                    "TP": 169739,
+                    "n_pred": 175131,
+                    "n_ref": 175704
+                },
+                "(2, 3)": {
+                    "Dice": 0.3984116479152879,
+                    "FN": 2686,
+                    "FP": 41,
+                    "IoU": 0.2487603305785124,
+                    "TN": 10744274,
+                    "TP": 903,
+                    "n_pred": 944,
+                    "n_ref": 3589
+                },
+                "2": {
+                    "Dice": 0.14803066349458102,
+                    "FN": 3221,
+                    "FP": 2,
+                    "IoU": 0.07993148729660292,
+                    "TN": 10744401,
+                    "TP": 280,
+                    "n_pred": 282,
+                    "n_ref": 3501
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00285.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00285.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9705918232364339,
+                    "FN": 30748,
+                    "FP": 30966,
+                    "IoU": 0.9428639145726921,
+                    "TN": 177964229,
+                    "TP": 1018409,
+                    "n_pred": 1049375,
+                    "n_ref": 1049157
+                },
+                "(2, 3)": {
+                    "Dice": 0.8635956375320543,
+                    "FN": 5712,
+                    "FP": 3118,
+                    "IoU": 0.7599369256701648,
+                    "TN": 179007570,
+                    "TP": 27952,
+                    "n_pred": 31070,
+                    "n_ref": 33664
+                },
+                "2": {
+                    "Dice": 0.8792115819535468,
+                    "FN": 6310,
+                    "FP": 1007,
+                    "IoU": 0.7844581259021416,
+                    "TN": 179010405,
+                    "TP": 26630,
+                    "n_pred": 27637,
+                    "n_ref": 32940
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00290.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00290.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9828243354900029,
+                    "FN": 26915,
+                    "FP": 33659,
+                    "IoU": 0.9662287152371639,
+                    "TN": 159949194,
+                    "TP": 1733080,
+                    "n_pred": 1766739,
+                    "n_ref": 1759995
+                },
+                "(2, 3)": {
+                    "Dice": 0.9241824145027007,
+                    "FN": 2974,
+                    "FP": 46912,
+                    "IoU": 0.859051224818467,
+                    "TN": 161388918,
+                    "TP": 304044,
+                    "n_pred": 350956,
+                    "n_ref": 307018
+                },
+                "2": {
+                    "Dice": 0.928675800761786,
+                    "FN": 3224,
+                    "FP": 43440,
+                    "IoU": 0.866848523931541,
+                    "TN": 161392390,
+                    "TP": 303794,
+                    "n_pred": 347234,
+                    "n_ref": 307018
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00298.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00298.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9826749709253809,
+                    "FN": 15034,
+                    "FP": 17665,
+                    "IoU": 0.9659400317902759,
+                    "TN": 162617814,
+                    "TP": 927343,
+                    "n_pred": 945008,
+                    "n_ref": 942377
+                },
+                "(2, 3)": {
+                    "Dice": 0.744639983387842,
+                    "FN": 2337,
+                    "FP": 2582,
+                    "IoU": 0.5931684724175006,
+                    "TN": 163565765,
+                    "TP": 7172,
+                    "n_pred": 9754,
+                    "n_ref": 9509
+                },
+                "2": {
+                    "Dice": 0.7606504932018129,
+                    "FN": 1916,
+                    "FP": 2573,
+                    "IoU": 0.6137497848907245,
+                    "TN": 163566234,
+                    "TP": 7133,
+                    "n_pred": 9706,
+                    "n_ref": 9049
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00299.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00299.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9860414744695359,
+                    "FN": 2448,
+                    "FP": 1728,
+                    "IoU": 0.9724672653190395,
+                    "TN": 25276294,
+                    "TP": 147498,
+                    "n_pred": 149226,
+                    "n_ref": 149946
+                },
+                "(2, 3)": {
+                    "Dice": 0.9152378652499397,
+                    "FN": 249,
+                    "FP": 102,
+                    "IoU": 0.8437221727515584,
+                    "TN": 25425722,
+                    "TP": 1895,
+                    "n_pred": 1997,
+                    "n_ref": 2144
+                },
+                "2": {
+                    "Dice": 0.9101941747572816,
+                    "FN": 269,
+                    "FP": 101,
+                    "IoU": 0.8351893095768375,
+                    "TN": 25425723,
+                    "TP": 1875,
+                    "n_pred": 1976,
+                    "n_ref": 2144
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00411.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00411.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9790594302800437,
+                    "FN": 3138,
+                    "FP": 7297,
+                    "IoU": 0.958977886977887,
+                    "TN": 12688985,
+                    "TP": 243940,
+                    "n_pred": 251237,
+                    "n_ref": 247078
+                },
+                "(2, 3)": {
+                    "Dice": 0.7887478709960991,
+                    "FN": 3626,
+                    "FP": 219,
+                    "IoU": 0.6511838882336932,
+                    "TN": 12932337,
+                    "TP": 7178,
+                    "n_pred": 7397,
+                    "n_ref": 10804
+                },
+                "2": {
+                    "Dice": 0.7873407950598225,
+                    "FN": 3664,
+                    "FP": 193,
+                    "IoU": 0.6492679821769574,
+                    "TN": 12932363,
+                    "TP": 7140,
+                    "n_pred": 7333,
+                    "n_ref": 10804
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00425.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00425.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9843167219229175,
+                    "FN": 2103,
+                    "FP": 319,
+                    "IoU": 0.9691177783161411,
+                    "TN": 25087397,
+                    "TP": 76005,
+                    "n_pred": 76324,
+                    "n_ref": 78108
+                },
+                "(2, 3)": {
+                    "Dice": 0.891432106402722,
+                    "FN": 310,
+                    "FP": 41,
+                    "IoU": 0.8041294642857143,
+                    "TN": 25164032,
+                    "TP": 1441,
+                    "n_pred": 1482,
+                    "n_ref": 1751
+                },
+                "2": {
+                    "Dice": 0.9036104670420669,
+                    "FN": 274,
+                    "FP": 17,
+                    "IoU": 0.8241691842900302,
+                    "TN": 25164169,
+                    "TP": 1364,
+                    "n_pred": 1381,
+                    "n_ref": 1638
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00429.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00429.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9346584050857005,
+                    "FN": 4520,
+                    "FP": 27960,
+                    "IoU": 0.8773321247828386,
+                    "TN": 33027508,
+                    "TP": 232300,
+                    "n_pred": 260260,
+                    "n_ref": 236820
+                },
+                "(2, 3)": {
+                    "Dice": 0.8889915334139675,
+                    "FN": 19860,
+                    "FP": 3452,
+                    "IoU": 0.8001662994933866,
+                    "TN": 33175631,
+                    "TP": 93345,
+                    "n_pred": 96797,
+                    "n_ref": 113205
+                },
+                "2": {
+                    "Dice": 0.8737160003684152,
+                    "FN": 23086,
+                    "FP": 2965,
+                    "IoU": 0.7757510544891107,
+                    "TN": 33176118,
+                    "TP": 90119,
+                    "n_pred": 93084,
+                    "n_ref": 113205
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00431.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00431.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9814763149869913,
+                    "FN": 3501,
+                    "FP": 2209,
+                    "IoU": 0.9636264030270987,
+                    "TN": 12688074,
+                    "TP": 151272,
+                    "n_pred": 153481,
+                    "n_ref": 154773
+                },
+                "(2, 3)": {
+                    "Dice": 0.7815684536996013,
+                    "FN": 893,
+                    "FP": 93,
+                    "IoU": 0.6414545454545455,
+                    "TN": 12842306,
+                    "TP": 1764,
+                    "n_pred": 1857,
+                    "n_ref": 2657
+                },
+                "2": {
+                    "Dice": 0.7797062750333779,
+                    "FN": 905,
+                    "FP": 85,
+                    "IoU": 0.6389496717724289,
+                    "TN": 12842314,
+                    "TP": 1752,
+                    "n_pred": 1837,
+                    "n_ref": 2657
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00435.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00435.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9751696611187987,
+                    "FN": 3371,
+                    "FP": 5637,
+                    "IoU": 0.951542537453939,
+                    "TN": 24979929,
+                    "TP": 176887,
+                    "n_pred": 182524,
+                    "n_ref": 180258
+                },
+                "(2, 3)": {
+                    "Dice": 0.871191459518429,
+                    "FN": 900,
+                    "FP": 2406,
+                    "IoU": 0.7717796493165815,
+                    "TN": 25151338,
+                    "TP": 11180,
+                    "n_pred": 13586,
+                    "n_ref": 12080
+                },
+                "2": {
+                    "Dice": 0.9308391968422859,
+                    "FN": 1232,
+                    "FP": 380,
+                    "IoU": 0.8706260032102728,
+                    "TN": 25153364,
+                    "TP": 10848,
+                    "n_pred": 11228,
+                    "n_ref": 12080
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00438.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00438.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.97542796919951,
+                    "FN": 6348,
+                    "FP": 4004,
+                    "IoU": 0.9520345469877955,
+                    "TN": 16299250,
+                    "TP": 205470,
+                    "n_pred": 209474,
+                    "n_ref": 211818
+                },
+                "(2, 3)": {
+                    "Dice": 0.8570131638674535,
+                    "FN": 204,
+                    "FP": 1056,
+                    "IoU": 0.749801429706116,
+                    "TN": 16510036,
+                    "TP": 3776,
+                    "n_pred": 4832,
+                    "n_ref": 3980
+                },
+                "2": {
+                    "Dice": 0.8769953051643192,
+                    "FN": 244,
+                    "FP": 804,
+                    "IoU": 0.7809364548494984,
+                    "TN": 16510288,
+                    "TP": 3736,
+                    "n_pred": 4540,
+                    "n_ref": 3980
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00443.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00443.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9824363592072524,
+                    "FN": 3160,
+                    "FP": 1887,
+                    "IoU": 0.9654790322911608,
+                    "TN": 32621799,
+                    "TP": 141154,
+                    "n_pred": 143041,
+                    "n_ref": 144314
+                },
+                "(2, 3)": {
+                    "Dice": 0.872346002621232,
+                    "FN": 208,
+                    "FP": 279,
+                    "IoU": 0.7735936773593677,
+                    "TN": 32765849,
+                    "TP": 1664,
+                    "n_pred": 1943,
+                    "n_ref": 1872
+                },
+                "2": {
+                    "Dice": 0.8786498794535227,
+                    "FN": 232,
+                    "FP": 221,
+                    "IoU": 0.7835642618251314,
+                    "TN": 32765907,
+                    "TP": 1640,
+                    "n_pred": 1861,
+                    "n_ref": 1872
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00449.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00449.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9753452307692307,
+                    "FN": 6108,
+                    "FP": 3908,
+                    "IoU": 0.9518769248509367,
+                    "TN": 23384827,
+                    "TP": 198117,
+                    "n_pred": 202025,
+                    "n_ref": 204225
+                },
+                "(2, 3)": {
+                    "Dice": 0.9639560882941345,
+                    "FN": 1606,
+                    "FP": 2682,
+                    "IoU": 0.930420108069515,
+                    "TN": 23531333,
+                    "TP": 57339,
+                    "n_pred": 60021,
+                    "n_ref": 58945
+                },
+                "2": {
+                    "Dice": 0.9689231346209577,
+                    "FN": 2107,
+                    "FP": 1539,
+                    "IoU": 0.9397195952648635,
+                    "TN": 23532476,
+                    "TP": 56838,
+                    "n_pred": 58377,
+                    "n_ref": 58945
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00450.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00450.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9797828808460547,
+                    "FN": 3844,
+                    "FP": 484,
+                    "IoU": 0.9603670262449405,
+                    "TN": 13260142,
+                    "TP": 104874,
+                    "n_pred": 105358,
+                    "n_ref": 108718
+                },
+                "(2, 3)": {
+                    "Dice": 0.8975912100295816,
+                    "FN": 1306,
+                    "FP": 1602,
+                    "IoU": 0.8142090467671863,
+                    "TN": 13353692,
+                    "TP": 12744,
+                    "n_pred": 14346,
+                    "n_ref": 14050
+                },
+                "2": {
+                    "Dice": 0.8976093500973968,
+                    "FN": 1378,
+                    "FP": 1513,
+                    "IoU": 0.8142388999550215,
+                    "TN": 13353781,
+                    "TP": 12672,
+                    "n_pred": 14185,
+                    "n_ref": 14050
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00452.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00452.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9420227782171965,
+                    "FN": 4886,
+                    "FP": 13659,
+                    "IoU": 0.8903998676169875,
+                    "TN": 23685898,
+                    "TP": 150661,
+                    "n_pred": 164320,
+                    "n_ref": 155547
+                },
+                "(2, 3)": {
+                    "Dice": 0.7969645427188277,
+                    "FN": 3742,
+                    "FP": 4017,
+                    "IoU": 0.662461391221125,
+                    "TN": 23832117,
+                    "TP": 15228,
+                    "n_pred": 19245,
+                    "n_ref": 18970
+                },
+                "2": {
+                    "Dice": 0.7791834854929158,
+                    "FN": 4589,
+                    "FP": 3562,
+                    "IoU": 0.6382478253151074,
+                    "TN": 23832572,
+                    "TP": 14381,
+                    "n_pred": 17943,
+                    "n_ref": 18970
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00460.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00460.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9624403376207878,
+                    "FN": 6197,
+                    "FP": 5355,
+                    "IoU": 0.9275999949861492,
+                    "TN": 11374778,
+                    "TP": 148006,
+                    "n_pred": 153361,
+                    "n_ref": 154203
+                },
+                "(2, 3)": {
+                    "Dice": 0.7788147099883345,
+                    "FN": 20062,
+                    "FP": 3070,
+                    "IoU": 0.6377531045930751,
+                    "TN": 11470479,
+                    "TP": 40725,
+                    "n_pred": 43795,
+                    "n_ref": 60787
+                },
+                "2": {
+                    "Dice": 0.2198868229587712,
+                    "FN": 125,
+                    "FP": 27860,
+                    "IoU": 0.12352406902815623,
+                    "TN": 11502407,
+                    "TP": 3944,
+                    "n_pred": 31804,
+                    "n_ref": 4069
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00470.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00470.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9707519454354897,
+                    "FN": 6705,
+                    "FP": 4067,
+                    "IoU": 0.9431661698367056,
+                    "TN": 14752673,
+                    "TP": 178763,
+                    "n_pred": 182830,
+                    "n_ref": 185468
+                },
+                "(2, 3)": {
+                    "Dice": 0.6536983669548511,
+                    "FN": 980,
+                    "FP": 1904,
+                    "IoU": 0.48555119514805567,
+                    "TN": 14936602,
+                    "TP": 2722,
+                    "n_pred": 4626,
+                    "n_ref": 3702
+                },
+                "2": {
+                    "Dice": 0.8313882063882064,
+                    "FN": 995,
+                    "FP": 103,
+                    "IoU": 0.7114323258869908,
+                    "TN": 14938403,
+                    "TP": 2707,
+                    "n_pred": 2810,
+                    "n_ref": 3702
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00476.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00476.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9777973525756277,
+                    "FN": 6349,
+                    "FP": 1011,
+                    "IoU": 0.956559205788958,
+                    "TN": 15821358,
+                    "TP": 162066,
+                    "n_pred": 163077,
+                    "n_ref": 168415
+                },
+                "(2, 3)": {
+                    "Dice": 0.9424913515271577,
+                    "FN": 988,
+                    "FP": 957,
+                    "IoU": 0.8912374881172063,
+                    "TN": 15972901,
+                    "TP": 15938,
+                    "n_pred": 16895,
+                    "n_ref": 16926
+                },
+                "2": {
+                    "Dice": 0.9380123257344583,
+                    "FN": 1048,
+                    "FP": 1024,
+                    "IoU": 0.8832610287903544,
+                    "TN": 15973035,
+                    "TP": 15677,
+                    "n_pred": 16701,
+                    "n_ref": 16725
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00495.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00495.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9724352041196124,
+                    "FN": 9186,
+                    "FP": 3404,
+                    "IoU": 0.9463492794013619,
+                    "TN": 16280406,
+                    "TP": 222076,
+                    "n_pred": 225480,
+                    "n_ref": 231262
+                },
+                "(2, 3)": {
+                    "Dice": 0.8957557757118348,
+                    "FN": 12524,
+                    "FP": 2849,
+                    "IoU": 0.811193534916853,
+                    "TN": 16433650,
+                    "TP": 66049,
+                    "n_pred": 68898,
+                    "n_ref": 78573
+                },
+                "2": {
+                    "Dice": 0.5652113226508849,
+                    "FN": 3224,
+                    "FP": 27926,
+                    "IoU": 0.39393349806408934,
+                    "TN": 16463675,
+                    "TP": 20247,
+                    "n_pred": 48173,
+                    "n_ref": 23471
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00499.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00499.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8842440554087755,
+                    "FN": 11014,
+                    "FP": 73370,
+                    "IoU": 0.7925066944032576,
+                    "TN": 177851237,
+                    "TP": 322299,
+                    "n_pred": 395669,
+                    "n_ref": 333313
+                },
+                "(2, 3)": {
+                    "Dice": 0.7153860604922037,
+                    "FN": 497,
+                    "FP": 7078,
+                    "IoU": 0.5568879789412109,
+                    "TN": 178240825,
+                    "TP": 9520,
+                    "n_pred": 16598,
+                    "n_ref": 10017
+                },
+                "2": {
+                    "Dice": 0.8786255311287641,
+                    "FN": 505,
+                    "FP": 2123,
+                    "IoU": 0.7835255354200988,
+                    "TN": 178245780,
+                    "TP": 9512,
+                    "n_pred": 11635,
+                    "n_ref": 10017
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00501.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00501.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.977563799855477,
+                    "FN": 16709,
+                    "FP": 3721,
+                    "IoU": 0.9561122735260126,
+                    "TN": 58516894,
+                    "TP": 445076,
+                    "n_pred": 448797,
+                    "n_ref": 461785
+                },
+                "(2, 3)": {
+                    "Dice": 0.8768714409624014,
+                    "FN": 2368,
+                    "FP": 897,
+                    "IoU": 0.7807400443220738,
+                    "TN": 58967509,
+                    "TP": 11626,
+                    "n_pred": 12523,
+                    "n_ref": 13994
+                },
+                "2": {
+                    "Dice": 0.43038149968843037,
+                    "FN": 1259,
+                    "FP": 6968,
+                    "IoU": 0.2741949713277459,
+                    "TN": 58971065,
+                    "TP": 3108,
+                    "n_pred": 10076,
+                    "n_ref": 4367
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00504.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00504.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9773699165758154,
+                    "FN": 21324,
+                    "FP": 9999,
+                    "IoU": 0.9557414087635486,
+                    "TN": 136917873,
+                    "TP": 676404,
+                    "n_pred": 686403,
+                    "n_ref": 697728
+                },
+                "(2, 3)": {
+                    "Dice": 0.0,
+                    "FN": 64200,
+                    "FP": 0,
+                    "IoU": 0.0,
+                    "TN": 137561400,
+                    "TP": 0,
+                    "n_pred": 0,
+                    "n_ref": 64200
+                },
+                "2": {
+                    "Dice": 0.0,
+                    "FN": 64200,
+                    "FP": 0,
+                    "IoU": 0.0,
+                    "TN": 137561400,
+                    "TP": 0,
+                    "n_pred": 0,
+                    "n_ref": 64200
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00517.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00517.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9629268318974229,
+                    "FN": 3105,
+                    "FP": 10652,
+                    "IoU": 0.9285042381910122,
+                    "TN": 23138399,
+                    "TP": 178660,
+                    "n_pred": 189312,
+                    "n_ref": 181765
+                },
+                "(2, 3)": {
+                    "Dice": 0.5837189282255462,
+                    "FN": 6886,
+                    "FP": 8588,
+                    "IoU": 0.41214907115450367,
+                    "TN": 23304493,
+                    "TP": 10849,
+                    "n_pred": 19437,
+                    "n_ref": 17735
+                },
+                "2": {
+                    "Dice": 0.26520752081029164,
+                    "FN": 6556,
+                    "FP": 6067,
+                    "IoU": 0.15287564592980338,
+                    "TN": 23315915,
+                    "TP": 2278,
+                    "n_pred": 8345,
+                    "n_ref": 8834
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00522.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00522.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9793403897600744,
+                    "FN": 7624,
+                    "FP": 2145,
+                    "IoU": 0.959517139636653,
+                    "TN": 8933728,
+                    "TP": 231543,
+                    "n_pred": 233688,
+                    "n_ref": 239167
+                },
+                "(2, 3)": {
+                    "Dice": 0.9452869512174458,
+                    "FN": 3501,
+                    "FP": 6186,
+                    "IoU": 0.89625036146901,
+                    "TN": 9081671,
+                    "TP": 83682,
+                    "n_pred": 89868,
+                    "n_ref": 87183
+                },
+                "2": {
+                    "Dice": 0.9521401543642023,
+                    "FN": 3610,
+                    "FP": 4662,
+                    "IoU": 0.9086522003202474,
+                    "TN": 9084485,
+                    "TP": 82283,
+                    "n_pred": 86945,
+                    "n_ref": 85893
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00527.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00527.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9704777455046087,
+                    "FN": 12778,
+                    "FP": 15356,
+                    "IoU": 0.9426486326711582,
+                    "TN": 39093189,
+                    "TP": 462421,
+                    "n_pred": 477777,
+                    "n_ref": 475199
+                },
+                "(2, 3)": {
+                    "Dice": 0.9427984870999521,
+                    "FN": 12507,
+                    "FP": 11706,
+                    "IoU": 0.8917869257618892,
+                    "TN": 39359991,
+                    "TP": 199540,
+                    "n_pred": 211246,
+                    "n_ref": 212047
+                },
+                "2": {
+                    "Dice": 0.9415255439526222,
+                    "FN": 11234,
+                    "FP": 13085,
+                    "IoU": 0.8895118239022285,
+                    "TN": 39363639,
+                    "TP": 195786,
+                    "n_pred": 208871,
+                    "n_ref": 207020
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00530.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00530.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.98333382167658,
+                    "FN": 3269,
+                    "FP": 2419,
+                    "IoU": 0.9672140596810173,
+                    "TN": 23419471,
+                    "TP": 167801,
+                    "n_pred": 170220,
+                    "n_ref": 171070
+                },
+                "(2, 3)": {
+                    "Dice": 0.9019653045933952,
+                    "FN": 457,
+                    "FP": 2945,
+                    "IoU": 0.8214360697039681,
+                    "TN": 23573908,
+                    "TP": 15650,
+                    "n_pred": 18595,
+                    "n_ref": 16107
+                },
+                "2": {
+                    "Dice": 0.9079089924160346,
+                    "FN": 604,
+                    "FP": 2541,
+                    "IoU": 0.8313492063492064,
+                    "TN": 23574312,
+                    "TP": 15503,
+                    "n_pred": 18044,
+                    "n_ref": 16107
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00536.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00536.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9708566713037122,
+                    "FN": 70576,
+                    "FP": 36749,
+                    "IoU": 0.9433639068851442,
+                    "TN": 117904815,
+                    "TP": 1787668,
+                    "n_pred": 1824417,
+                    "n_ref": 1858244
+                },
+                "(2, 3)": {
+                    "Dice": 0.9269215794076732,
+                    "FN": 165088,
+                    "FP": 21665,
+                    "IoU": 0.8637966821623562,
+                    "TN": 118428674,
+                    "TP": 1184381,
+                    "n_pred": 1206046,
+                    "n_ref": 1349469
+                },
+                "2": {
+                    "Dice": 0.875714271734189,
+                    "FN": 120692,
+                    "FP": 158714,
+                    "IoU": 0.7789072205736894,
+                    "TN": 118536058,
+                    "TP": 984344,
+                    "n_pred": 1143058,
+                    "n_ref": 1105036
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00543.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00543.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.977210379336444,
+                    "FN": 35751,
+                    "FP": 27119,
+                    "IoU": 0.9554363474107788,
+                    "TN": 132544793,
+                    "TP": 1347921,
+                    "n_pred": 1375040,
+                    "n_ref": 1383672
+                },
+                "(2, 3)": {
+                    "Dice": 0.8262963557553379,
+                    "FN": 3522,
+                    "FP": 22446,
+                    "IoU": 0.7040076596908768,
+                    "TN": 133867852,
+                    "TP": 61764,
+                    "n_pred": 84210,
+                    "n_ref": 65286
+                },
+                "2": {
+                    "Dice": 0.8335720462652686,
+                    "FN": 3595,
+                    "FP": 21039,
+                    "IoU": 0.7146365479293368,
+                    "TN": 133869259,
+                    "TP": 61691,
+                    "n_pred": 82730,
+                    "n_ref": 65286
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00559.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00559.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9188293403830219,
+                    "FN": 38715,
+                    "FP": 164946,
+                    "IoU": 0.8498467214311308,
+                    "TN": 125521342,
+                    "TP": 1152693,
+                    "n_pred": 1317639,
+                    "n_ref": 1191408
+                },
+                "(2, 3)": {
+                    "Dice": 0.05527040718071523,
+                    "FN": 1473,
+                    "FP": 224187,
+                    "IoU": 0.02842061301725214,
+                    "TN": 126645435,
+                    "TP": 6601,
+                    "n_pred": 230788,
+                    "n_ref": 8074
+                },
+                "2": {
+                    "Dice": 0.06965074267362505,
+                    "FN": 1481,
+                    "FP": 174649,
+                    "IoU": 0.03608193823437662,
+                    "TN": 126694973,
+                    "TP": 6593,
+                    "n_pred": 181242,
+                    "n_ref": 8074
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00561.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00561.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.955388045440068,
+                    "FN": 7356,
+                    "FP": 15755,
+                    "IoU": 0.914586551752175,
+                    "TN": 56090382,
+                    "TP": 247467,
+                    "n_pred": 263222,
+                    "n_ref": 254823
+                },
+                "(2, 3)": {
+                    "Dice": 0.8730755215450487,
+                    "FN": 5753,
+                    "FP": 5393,
+                    "IoU": 0.7747418200925608,
+                    "TN": 56311479,
+                    "TP": 38335,
+                    "n_pred": 43728,
+                    "n_ref": 44088
+                },
+                "2": {
+                    "Dice": 0.16449668923443198,
+                    "FN": 1190,
+                    "FP": 21270,
+                    "IoU": 0.08961939118803454,
+                    "TN": 56336289,
+                    "TP": 2211,
+                    "n_pred": 23481,
+                    "n_ref": 3401
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00563.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00563.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9816455311705082,
+                    "FN": 7694,
+                    "FP": 4089,
+                    "IoU": 0.963952691540523,
+                    "TN": 51839780,
+                    "TP": 315093,
+                    "n_pred": 319182,
+                    "n_ref": 322787
+                },
+                "(2, 3)": {
+                    "Dice": 0.8823945371455107,
+                    "FN": 9947,
+                    "FP": 1196,
+                    "IoU": 0.7895402863294677,
+                    "TN": 52113710,
+                    "TP": 41803,
+                    "n_pred": 42999,
+                    "n_ref": 51750
+                },
+                "2": {
+                    "Dice": 0.7678301538754477,
+                    "FN": 10089,
+                    "FP": 9420,
+                    "IoU": 0.6231528520929513,
+                    "TN": 52114887,
+                    "TP": 32260,
+                    "n_pred": 41680,
+                    "n_ref": 42349
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00567.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00567.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9800334006264294,
+                    "FN": 4189,
+                    "FP": 1765,
+                    "IoU": 0.9608485231068676,
+                    "TN": 18984436,
+                    "TP": 146122,
+                    "n_pred": 147887,
+                    "n_ref": 150311
+                },
+                "(2, 3)": {
+                    "Dice": 0.882260903579112,
+                    "FN": 1796,
+                    "FP": 6632,
+                    "IoU": 0.789326334208224,
+                    "TN": 19096507,
+                    "TP": 31577,
+                    "n_pred": 38209,
+                    "n_ref": 33373
+                },
+                "2": {
+                    "Dice": 0.88115371422606,
+                    "FN": 1514,
+                    "FP": 6455,
+                    "IoU": 0.7875556503425661,
+                    "TN": 19099001,
+                    "TP": 29542,
+                    "n_pred": 35997,
+                    "n_ref": 31056
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00571.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00571.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9322739597814268,
+                    "FN": 16723,
+                    "FP": 2959,
+                    "IoU": 0.8731396675411062,
+                    "TN": 26059253,
+                    "TP": 135465,
+                    "n_pred": 138424,
+                    "n_ref": 152188
+                },
+                "(2, 3)": {
+                    "Dice": 0.9677961489828257,
+                    "FN": 1704,
+                    "FP": 2320,
+                    "IoU": 0.9376017615407278,
+                    "TN": 26149911,
+                    "TP": 60465,
+                    "n_pred": 62785,
+                    "n_ref": 62169
+                },
+                "2": {
+                    "Dice": 0.9683898796111504,
+                    "FN": 2001,
+                    "FP": 1927,
+                    "IoU": 0.9387169246130804,
+                    "TN": 26150304,
+                    "TP": 60168,
+                    "n_pred": 62095,
+                    "n_ref": 62169
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00576.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00576.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.988593506127984,
+                    "FN": 1416,
+                    "FP": 813,
+                    "IoU": 0.977444293780737,
+                    "TN": 14319098,
+                    "TP": 96593,
+                    "n_pred": 97406,
+                    "n_ref": 98009
+                },
+                "(2, 3)": {
+                    "Dice": 0.9013130029648454,
+                    "FN": 49,
+                    "FP": 184,
+                    "IoU": 0.8203546646106399,
+                    "TN": 14416623,
+                    "TP": 1064,
+                    "n_pred": 1248,
+                    "n_ref": 1113
+                },
+                "2": {
+                    "Dice": 0.9086251067463706,
+                    "FN": 49,
+                    "FP": 165,
+                    "IoU": 0.8325508607198748,
+                    "TN": 14416642,
+                    "TP": 1064,
+                    "n_pred": 1229,
+                    "n_ref": 1113
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00581.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00581.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9771512631128537,
+                    "FN": 21910,
+                    "FP": 10770,
+                    "IoU": 0.9553233316654773,
+                    "TN": 66377386,
+                    "TP": 698798,
+                    "n_pred": 709568,
+                    "n_ref": 720708
+                },
+                "(2, 3)": {
+                    "Dice": 0.8657536739615087,
+                    "FN": 4875,
+                    "FP": 9878,
+                    "IoU": 0.7632854117194018,
+                    "TN": 67046540,
+                    "TP": 47571,
+                    "n_pred": 57449,
+                    "n_ref": 52446
+                },
+                "2": {
+                    "Dice": 0.8848881717202042,
+                    "FN": 5285,
+                    "FP": 6985,
+                    "IoU": 0.7935420908280191,
+                    "TN": 67049433,
+                    "TP": 47161,
+                    "n_pred": 54146,
+                    "n_ref": 52446
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00583.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00583.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9565600098697421,
+                    "FN": 7735,
+                    "FP": 41912,
+                    "IoU": 0.9167369651515177,
+                    "TN": 64415445,
+                    "TP": 546620,
+                    "n_pred": 588532,
+                    "n_ref": 554355
+                },
+                "(2, 3)": {
+                    "Dice": 0.9381401700912534,
+                    "FN": 2209,
+                    "FP": 1777,
+                    "IoU": 0.8834877670924557,
+                    "TN": 64977501,
+                    "TP": 30225,
+                    "n_pred": 32002,
+                    "n_ref": 32434
+                },
+                "2": {
+                    "Dice": 0.9365543786084208,
+                    "FN": 2505,
+                    "FP": 1550,
+                    "IoU": 0.880679143126177,
+                    "TN": 64977728,
+                    "TP": 29929,
+                    "n_pred": 31479,
+                    "n_ref": 32434
+                }
+            },
+            "prediction_file": "/home/kcv-5090/nnunet/results/Dataset501_KiTS23_100persen/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0/validation/kits23_00588.nii.gz",
+            "reference_file": "/home/kcv-5090/nnunet/preprocessed/Dataset501_KiTS23_100persen/gt_segmentations/kits23_00588.nii.gz"
+        }
+    ]
+}
