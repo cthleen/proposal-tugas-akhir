@@ -1,4 +1,7 @@
-"""Pseudo-label dari model 2_25persen: prediksi bertahap, skor keyakinan u, Dice terhadap mask asli, seleksi 50%.
+"""Pseudo-label dari model 2_25persen (atau 2_10persen dengan --scenario): prediksi bertahap, skor u, Dice vs mask asli, seleksi 50%.
+
+    Semua perintah menerima --scenario 2_25persen (bawaan) | 2_10persen; daftar CT tanpa label ikut skenarionya
+    (labeled_25.json: 256 CT, labeled_10.json: 308 CT).
 
     python 3_pseudolabel/pseudolabel.py predict <val|unlabeled> [--batch 16]   # TTA mati + probabilitas; u per CT
     python 3_pseudolabel/pseudolabel.py dice <val|unlabeled>                   # Dice per CT vs mask asli
@@ -23,7 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common import config, data, infer, runlog  # noqa: E402
 
-SCENARIO = "2_25persen"
+SCENARIO = "2_25persen"   # diganti lewat --scenario
 REGIONS = {"KM": 0, "M": 1, "T": 2}           # urutan kanal = urutan region di dataset.json["labels"]
 REGION_LABELS = {"KM": (1, 2, 3), "M": (2, 3), "T": (2,)}
 LO, HI, FG = 0.1, 0.9, 0.5
@@ -47,7 +50,7 @@ def pred_dir(part):
 
 
 def ids_of(part):
-    split, lab = data.load_splits()
+    split, lab = data.load_splits(labels=config.SCENARIOS[SCENARIO].get("labels", "25"))
     return {"val": split["val"], "unlabeled": lab["unlabeled"]}[part]
 
 
@@ -102,10 +105,10 @@ def predict(part, batch=16):
     scores = read_csv(scores_csv)
     todo = [c for c in ids_of(part) if not (c in scores and (pdir / f"{c}.nii.gz").exists())]
     print(f"{part}: {len(ids_of(part))} CT, sudah {len(ids_of(part)) - len(todo)}, sisa {len(todo)}", flush=True)
-    src = Path(os.environ["nnUNet_raw"]) / "_pred_inputs" / part
+    src = config.DATASET / "image"   # CT asli; dihardlink sebagai <id>_0000.nii.gz
     # CT besar (> BIG voxel setelah resample, mis. kits23_00223/00412) dikerjakan sendiri-sendiri dengan 1 proses
     # ekspor: dengan 2 proses, ekspor probabilitas kits23_00412 kena OOM kernel (2026-12-11 03:16).
-    big = [c for c in todo if resampled_voxels(src / f"{c}_0000.nii.gz") > BIG]
+    big = [c for c in todo if resampled_voxels(src / f"{c}.nii.gz") > BIG]
     small = [c for c in todo if c not in big]
     batches = [(small[b:b + batch], 2) for b in range(0, len(small), batch)] + [([c], 1) for c in big]
     print(f"{part}: {len(small)} CT kecil (2 proses), {len(big)} CT besar satu per satu (1 proses): {big}", flush=True)
@@ -115,7 +118,7 @@ def predict(part, batch=16):
         shutil.rmtree(tmp, ignore_errors=True)
         tmp.mkdir()
         for c in ids:
-            os.link(src / f"{c}_0000.nii.gz", tmp / f"{c}_0000.nii.gz")
+            os.link(src / f"{c}.nii.gz", tmp / f"{c}_0000.nii.gz")
         cmd = infer.predict_cmd(SCENARIO, tmp, pdir, "unlabeled", tta=False, probs=True) + ["-npp", str(nproc), "-nps", str(nproc)]
         rc = subprocess.run(config.resolve(cmd), env=config.child_env()).returncode
         if rc:
@@ -201,7 +204,9 @@ if __name__ == "__main__":
     ap.add_argument("cmd", choices=["predict", "dice", "select", "report"])
     ap.add_argument("part", nargs="?", choices=["val", "unlabeled"])
     ap.add_argument("--batch", type=int, default=16)
+    ap.add_argument("--scenario", default="2_25persen", choices=["2_25persen", "2_10persen"])
     a = ap.parse_args()
+    SCENARIO = a.scenario
     if a.cmd in ("predict", "dice") and not a.part:
         ap.error("butuh bagian: val atau unlabeled")
     sys.exit({"predict": lambda: predict(a.part, a.batch), "dice": lambda: dice(a.part),

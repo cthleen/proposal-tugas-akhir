@@ -94,7 +94,7 @@ def run(scenario, resume=False, dry_run=False, overwrite=False, wandb_project=No
            "epochs": epochs_of(s["trainer"]), "plans": config.PLANS, "configuration": config.NNUNET_CONFIG,
            "fold": config.FOLD, "seed_split": config.SEED, "nnunetv2_pinned": config.NNUNET_VERSION, "resume": resume,
            "command": " ".join(cmd), "wandb_project": wandb_project, "wandb_entity": wandb_entity,
-           "split_sha256": {f: data.sha256(config.SPLITS / f) for f in ("split.json", "labeled_25.json")
+           "split_sha256": {f: data.sha256(config.SPLITS / f) for f in ("split.json", *config.LABEL_FILES.values())
                             if (config.SPLITS / f).exists()}}
     out = runlog.new_run(scenario, cfg)
     env = config.child_env()

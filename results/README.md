@@ -1,6 +1,6 @@
 # Ringkasan hasil: segmentasi ginjal, tumor, kista (KiTS23, nnU-Net 3d_fullres)
 
-_Dibuat otomatis oleh `code/6_evaluasi/ringkasan.py` (2026-12-11 07:49); jangan diedit manual._
+_Dibuat otomatis oleh `code/6_evaluasi/ringkasan.py` (2026-12-11 13:06); jangan diedit manual._
 
 ## Istilah singkat
 
@@ -16,17 +16,20 @@ _Dibuat otomatis oleh `code/6_evaluasi/ringkasan.py` (2026-12-11 07:49); jangan 
 
 | # | Model | Diuji pada | n CT | TTA | Untuk apa | Dice ginjal+massa | Dice massa | Dice tumor | Rata-rata |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | **25%** (86 CT asli) | 73 CT val | 73 | nyala | batas bawah | 0,961 | 0,809 | 0,751 | 0,840 |
-| 2 | **100%** (342 CT asli) | 73 CT val | 73 | nyala | batas atas | 0,961 | 0,814 | 0,767 | 0,847 |
-| 3 | 25% | 73 CT val | 73 | mati | cek skor u | 0,956 | 0,777 | 0,737 | 0,823 |
-| 4 | 25% → **pseudo-label** | 256 CT (data latih 3a) | 256 | mati | kualitas pseudo-label 3a | 0,939 | 0,754 | 0,707 | 0,800 |
-| 5 | 25% → pseudo-label | 128 CT u terkecil (data latih 3b) | 128 | mati | kualitas pseudo-label 3b | 0,972 | 0,872 | 0,826 | 0,890 |
-| 6 | 25% → pseudo-label | 128 CT u terbesar (dibuang di 3b) | 128 | mati | pembanding seleksi | 0,905 | 0,637 | 0,588 | 0,710 |
+| 1 | **100%** (342 CT asli) | 73 CT val | 73 | nyala | batas atas | 0,961 | 0,814 | 0,767 | 0,847 |
+| 2 | **25%** (86 CT asli) | 73 CT val | 73 | nyala | batas bawah | 0,961 | 0,809 | 0,751 | 0,840 |
+| 3 | **3a-25%**: 86 asli + 256 pseudo-label | 73 CT val | 73 | nyala | eksperimen pseudo-label | 0,940 | 0,751 | 0,738 | 0,810 |
+| 4 | **3b-25%**: 86 asli + 128 pseudo-label paling yakin | 73 CT val | 73 | nyala | eksperimen pseudo-label | 0,961 | 0,811 | 0,755 | 0,842 |
+| 5 | 25% | 73 CT val | 73 | mati | cek skor u | 0,956 | 0,777 | 0,737 | 0,823 |
+| 6 | 25% → **pseudo-label** | 256 CT (data latih 3a-25%) | 256 | mati | kualitas pseudo-label 3a-25% | 0,939 | 0,754 | 0,707 | 0,800 |
+| 7 | 25% → pseudo-label | 128 CT u terkecil (data latih 3b-25%) | 128 | mati | kualitas pseudo-label 3b-25% | 0,972 | 0,872 | 0,826 | 0,890 |
+| 8 | 25% → pseudo-label | 128 CT u terbesar (dibuang di 3b-25%) | 128 | mati | pembanding seleksi | 0,905 | 0,637 | 0,588 | 0,710 |
 
 Cara membaca:
-- Baris 1–2 (dan 3a/3b bila sudah ada) memakai data dan TTA yang sama, jadi bisa dibandingkan langsung. Tujuan 3a/3b: mendekati baris 100% dengan hanya 86 CT berlabel asli.
-- Baris *pseudo-label* menunjukkan seberapa benar label pengganti yang dipakai untuk melatih 3a/3b (dibandingkan dengan mask asli 256 CT itu; mask asli hanya dibuka untuk evaluasi ini, tidak untuk melatih atau memilih CT).
-- Belum ada hasil: `3a_pseudolabel_semua`, `3b_pseudolabel_yakin` (sedang/akan dilatih).
+- Baris dengan *73 CT val, TTA nyala* memakai data dan cara uji yang sama, jadi bisa dibandingkan langsung. Tujuan 3a/3b: melampaui baris batas bawah lengannya (25% atau 10%) dan mendekati baris 100%.
+- Baris *pseudo-label* menunjukkan seberapa benar label pengganti yang dipakai untuk melatih 3a/3b (dibandingkan dengan mask asli CT itu; mask asli hanya dibuka untuk evaluasi ini, tidak untuk melatih atau memilih CT).
+- Lengan 10%: 34 CT berlabel dipilih di dalam 86 CT lengan 25% (`splits/labeled_10.json`), pseudo-label dibuat oleh model 10% sendiri.
+- Belum ada hasil: `2_10persen`, `3a_pseudolabel_semua_10`, `3b_pseudolabel_yakin_10` (sedang/akan dilatih).
 
 ## 25% vs 100%: selisih per CT (73 CT val yang sama)
 
@@ -54,7 +57,8 @@ Skor u sebagai penyaring: Spearman u vs Dice (massa+tumor)/2 = -0,788 di 256 CT 
 |---|---|---|---|---|---|---|---|---|
 | `1b_100persen_500ep` | S4 | 342 CT berlabel, 500 epoch (batas atas) | done (failed → done) | 3,79 jam | 496 (0,932) | 19,1 | `results/1b_100persen_500ep/20261210-234608/` | https://forge.coreweave.com/wandb/jeremymattathiasmboe-ai-research/kits23-ssl/runs/tgogn960 |
 | `2_25persen` | S1 | 86 CT berlabel, 500 epoch (batas bawah; pembuat pseudo-label) | done | 3,25 jam | 492 (0,926) | 19,0 | `results/2_25persen/20261210-171347/` | https://forge.coreweave.com/wandb/jeremymattathiasmboe-ai-research/kits23-ssl/runs/ia89m2v1 |
-| `3a_pseudolabel_semua` | S2 | 86 asli + 256 pseudo-label | running | 0,00 jam | – (–) | – | `results/3a_pseudolabel_semua/20261211-055718/` | https://forge.coreweave.com/wandb/jeremymattathiasmboe-ai-research/kits23-ssl/runs/2evyo1ri |
+| `3a_pseudolabel_semua` | S2 | 86 asli + 256 pseudo-label | done | 3,29 jam | 489 (0,930) | 19,0 | `results/3a_pseudolabel_semua/20261211-055718/` | https://forge.coreweave.com/wandb/jeremymattathiasmboe-ai-research/kits23-ssl/runs/2evyo1ri |
+| `3b_pseudolabel_yakin` | S2+ | 86 asli + 128 pseudo-label paling yakin | done | 3,26 jam | 472 (0,931) | 19,0 | `results/3b_pseudolabel_yakin/20261211-091824/` | https://forge.coreweave.com/wandb/jeremymattathiasmboe-ai-research/kits23-ssl/runs/44lk5zu2 |
 
 Epoch terbaik = EMA pseudo-Dice tertinggi saat training (dihitung di patch; untuk 3a/3b sebagian patch val-nya ikut pseudo-label, jadi tidak setara antarskenario). Yang dievaluasi selalu `checkpoint_final`.
 

@@ -145,32 +145,47 @@ def main():
         n += 1
         L.append(f"| {n} | {model} | {data} | {cnt} | {tta} | {purpose} | {cells(vals)} |")
 
-    if "2_25persen" in by and by["2_25persen"]["dice"]:
-        add("**25%** (86 CT asli)", "73 CT val", 73, "nyala", "batas bawah", (by["2_25persen"]["dice"][k] for k in KEYS))
-    if "1b_100persen_500ep" in by and by["1b_100persen_500ep"]["dice"]:
+    ARMS = [  # (persen, n asli, n tanpa label, skenario S1, 3a, 3b)
+        ("25%", 86, 256, "2_25persen", "3a_pseudolabel_semua", "3b_pseudolabel_yakin"),
+        ("10%", 34, 308, "2_10persen", "3a_pseudolabel_semua_10", "3b_pseudolabel_yakin_10"),
+    ]
+    dk = ("dice_KM", "dice_M", "dice_T")
+    has = lambda sc: sc in by and by[sc]["dice"]  # noqa: E731
+    if has("1b_100persen_500ep"):
         add("**100%** (342 CT asli)", "73 CT val", 73, "nyala", "batas atas", (by["1b_100persen_500ep"]["dice"][k] for k in KEYS))
-    for sc, name in (("3a_pseudolabel_semua", "**3a**: 86 asli + 256 pseudo-label"),
-                     ("3b_pseudolabel_yakin", "**3b**: 86 asli + 128 pseudo-label paling yakin")):
-        if sc in by and by[sc]["dice"]:
-            add(name, "73 CT val", 73, "nyala", "eksperimen pseudo-label", (by[sc]["dice"][k] for k in KEYS))
-    if rep:
-        dk = ("dice_KM", "dice_M", "dice_T")
-        add("25%", "73 CT val", rep["val"]["n"], "mati", "cek skor u", (rep["val"]["dice_mean"][k] for k in dk))
-        u = rep["unlabeled"]
-        add("25% → **pseudo-label**", "256 CT (data latih 3a)", u["n"], "mati", "kualitas pseudo-label 3a",
-            (u["dice_mean"][k] for k in dk))
-        if "selected" in u:
-            add("25% → pseudo-label", "128 CT u terkecil (data latih 3b)", 128, "mati", "kualitas pseudo-label 3b",
-                (u["selected"][k] for k in dk))
-            add("25% → pseudo-label", "128 CT u terbesar (dibuang di 3b)", 128, "mati", "pembanding seleksi",
-                (u["discarded"][k] for k in dk))
-    pending = [sc for sc in ("3a_pseudolabel_semua", "3b_pseudolabel_yakin") if not (sc in by and by[sc]["dice"])]
+    pending = []
+    for pct, n_real, n_unl, s1, s3a, s3b in ARMS:
+        n_sel = n_unl // 2
+        for sc, name, purpose in ((s1, f"**{pct}** ({n_real} CT asli)", "batas bawah"),
+                                  (s3a, f"**3a-{pct}**: {n_real} asli + {n_unl} pseudo-label", "eksperimen pseudo-label"),
+                                  (s3b, f"**3b-{pct}**: {n_real} asli + {n_sel} pseudo-label paling yakin", "eksperimen pseudo-label")):
+            if has(sc):
+                add(name, "73 CT val", 73, "nyala", purpose, (by[sc]["dice"][k] for k in KEYS))
+            else:
+                pending.append(sc)
+        r = runlog.latest_run(s1)
+        f = r / "pseudolabel" / "report.json" if r else None
+        if f and f.exists():
+            rp = json.loads(f.read_text())
+            if "val" in rp:
+                add(f"{pct}", "73 CT val", rp["val"]["n"], "mati", "cek skor u", (rp["val"]["dice_mean"][k] for k in dk))
+            u = rp.get("unlabeled")
+            if u:
+                add(f"{pct} → **pseudo-label**", f"{u['n']} CT (data latih 3a-{pct})", u["n"], "mati",
+                    f"kualitas pseudo-label 3a-{pct}", (u["dice_mean"][k] for k in dk))
+                if "selected" in u:
+                    add(f"{pct} → pseudo-label", f"{n_sel} CT u terkecil (data latih 3b-{pct})", n_sel, "mati",
+                        f"kualitas pseudo-label 3b-{pct}", (u["selected"][k] for k in dk))
+                    add(f"{pct} → pseudo-label", f"{n_unl - n_sel} CT u terbesar (dibuang di 3b-{pct})", n_unl - n_sel,
+                        "mati", "pembanding seleksi", (u["discarded"][k] for k in dk))
     L += ["", "Cara membaca:",
-          "- Baris 1–2 (dan 3a/3b bila sudah ada) memakai data dan TTA yang sama, jadi bisa dibandingkan langsung. "
-          "Tujuan 3a/3b: mendekati baris 100% dengan hanya 86 CT berlabel asli.",
+          "- Baris dengan *73 CT val, TTA nyala* memakai data dan cara uji yang sama, jadi bisa dibandingkan langsung. "
+          "Tujuan 3a/3b: melampaui baris batas bawah lengannya (25% atau 10%) dan mendekati baris 100%.",
           "- Baris *pseudo-label* menunjukkan seberapa benar label pengganti yang dipakai untuk melatih 3a/3b "
-          "(dibandingkan dengan mask asli 256 CT itu; mask asli hanya dibuka untuk evaluasi ini, tidak untuk melatih "
-          "atau memilih CT)."]
+          "(dibandingkan dengan mask asli CT itu; mask asli hanya dibuka untuk evaluasi ini, tidak untuk melatih "
+          "atau memilih CT).",
+          "- Lengan 10%: 34 CT berlabel dipilih di dalam 86 CT lengan 25% (`splits/labeled_10.json`), pseudo-label "
+          "dibuat oleh model 10% sendiri."]
     if pending:
         L.append(f"- Belum ada hasil: {', '.join('`' + p + '`' for p in pending)} (sedang/akan dilatih).")
     L.append("")

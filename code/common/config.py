@@ -55,6 +55,10 @@ SPLIT = {"train": 342, "val": 73, "test": 74}     # per pasien, 70/15/15, total 
 N_LABELED = 86                                    # 25% dari train
 N_UNLABELED = 256                                 # 342 - 86
 N_PSEUDO_SELECTED = 128                           # 50% dari 256
+# Lengan 10% (keputusan bimbingan 2026-12-11: celah 25%→100% terlalu kecil). Subset 10% diambil DI DALAM 86 CT 25%
+# (nested, stratifikasi sama, seed sama) -> splits/labeled_10.json; file split lama tidak diubah.
+N_LABELED_10 = 34                                 # round(10% x 342)
+LABEL_FILES = {"25": "labeled_25.json", "10": "labeled_10.json"}
 NNUNET_CONFIG = "3d_fullres"
 PLANS = "nnUNetPlans"                             # nama plans sama di semua dataset (disalin dari dataset 25persen)
 FOLD = 0                                          # 1 fold, split buatan sendiri (splits_final.json)
@@ -69,6 +73,9 @@ DATASETS = {
     "pl_semua": (503, "KiTS23_PL_semua"),         # 86 asli + 256 pseudo-label + 73 val
     "pl_yakin": (504, "KiTS23_PL_yakin"),         # 86 asli + 128 pseudo-label + 73 val
     "ssl": (506, "KiTS23_SSL"),                   # 86 berlabel + 256 tanpa label (mask kosong) + 73 val (Mean Teacher, CPS)
+    "10persen": (507, "KiTS23_10persen"),         # 34 train + 73 val, label asli (subset dari 86)
+    "pl_semua_10": (508, "KiTS23_PL_semua_10"),   # 34 asli + 308 pseudo-label (model 10%) + 73 val
+    "pl_yakin_10": (509, "KiTS23_PL_yakin_10"),   # 34 asli + 154 pseudo-label paling yakin + 73 val
 }
 PLANS_SOURCE = "25persen"
 
@@ -89,6 +96,12 @@ SCENARIOS = {
                       "desc": "Mean Teacher: 86 berlabel + 256 tanpa label, 500 epoch; model final = teacher"},
     "5_cps": {"s": None, "dataset": "ssl", "trainer": "nnUNetTrainerCPS",
               "desc": "Cross Pseudo Supervision: 86 berlabel + 256 tanpa label, 500 epoch; model final = A"},
+    "2_10persen": {"s": "S1-10", "dataset": "10persen", "trainer": TRAINER_500, "labels": "10",
+                   "desc": "34 CT berlabel, 500 epoch (batas bawah lengan 10%; pembuat pseudo-label)"},
+    "3a_pseudolabel_semua_10": {"s": "S2-10", "dataset": "pl_semua_10", "trainer": TRAINER_500, "labels": "10",
+                                "desc": "34 asli + 308 pseudo-label (model 10%)"},
+    "3b_pseudolabel_yakin_10": {"s": "S2+-10", "dataset": "pl_yakin_10", "trainer": TRAINER_500, "labels": "10",
+                                "desc": "34 asli + 154 pseudo-label paling yakin (model 10%)"},
 }
 
 # Bagian data yang diprediksi: default TTA dan probabilitas (rencana: TTA nyala untuk evaluasi, mati untuk pseudo-label).
