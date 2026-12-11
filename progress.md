@@ -1,6 +1,6 @@
 # progress.md — kemajuan TA
 
-Terakhir diperbarui: 2026-12-11.
+Terakhir diperbarui: 2026-12-12.
 Legenda: `[x]` selesai dan ada buktinya · `[ ]` belum · `[?]` belum diketahui, perlu konfirmasi Cathleen.
 Rencana dan sumber: `knowledge.md`. Versi sederhana: `summary.md`.
 
@@ -50,8 +50,8 @@ Rencana (semi-supervised pada KiTS23) sudah tertulis dalam dokumen dan diagram (
 ### D. Minggu 2–4: skenario inti
 
 - [x] `2_25persen` (S1, 500 epoch) · [x] `1b_100persen_500ep` · [ ] `1a_100persen_1000ep` (S4) — hasil di `results/README.md`
-- [ ] Prediksi pseudo-label 256 CT; skor u; cek Spearman di val
-- [ ] `3a_pseudolabel_semua` (S2) · [ ] `3b_pseudolabel_yakin` (S2+)
+- [x] Prediksi pseudo-label 256 CT (25%) dan 308 CT (10%); skor u; cek Spearman di val (ρ = −0,78 / −0,84)
+- [x] `3a_pseudolabel_semua` (S2) · [x] `3b_pseudolabel_yakin` (S2+) · [x] lengan 10%: `2_10persen`, `3a_pseudolabel_semua_10`, `3b_pseudolabel_yakin_10` — hasil di `results/README.md`
 
 ### E. Minggu 5–6: opsional
 
@@ -84,6 +84,7 @@ Sudah diverifikasi pada data Cathleen (2026-11-28): 489 CT, 489 dengan tumor, 24
 
 ## Log
 
+- **2026-12-11 s.d. 12-12 (pseudo-label, lengan 25% dan 10%)** Model 25% memprediksi 256 CT tanpa label (TTA mati); dibanding mask asli: Dice 0,939 / 0,754 / 0,707 (ginjal+massa / massa / tumor); skor u berkorelasi kuat dengan Dice (Spearman −0,79; val −0,78). 3a-25% (86 + 256 pseudo) = 0,940 / 0,751 / 0,738, lebih buruk dari 25% (ginjal −0,020, p < 0,01); 3b-25% (86 + 128 paling yakin) = 0,961 / 0,811 / 0,755, setara 25%. Karena celah 25%→100% hanya +0,016 tumor (p = 0,50), bimbingan memutuskan lengan 10%: 34 CT dipilih di dalam 86 (`splits/labeled_10.json`, nested, stratifikasi sama; file split lama tidak diubah). Hasil 73 CT val: 10% = 0,964 / 0,751 / 0,686 (celah ke 100%: massa +0,063, tumor +0,082, keduanya p < 0,01). Pseudo-label model 10% (308 CT): 0,938 / 0,688 / 0,622; 154 terpilih (u terkecil) 0,968 / 0,849 / 0,838 vs terbuang 0,908 / 0,526 / 0,407; Spearman −0,85. 3a-10% (34 + 308 pseudo) = 0,937 / 0,692 / 0,669, lebih buruk dari 10% (ginjal −0,028, massa −0,059, p < 0,001). **3b-10% (34 + 154 paling yakin) = 0,963 / 0,787 / 0,739: naik dari 10% (massa +0,036, tumor +0,053, p = 0,003) dan menutup 58% (massa) / 65% (tumor) celah 10%→100%; tidak berbeda signifikan dari 25% (tumor p = 0,32).** Kesimpulan sementara (fold 0, val): pseudo-label tanpa seleksi merugikan di kedua lengan; seleksi skor u menjadi pembeda. Belum: test, NSD/HD95, Mean Teacher/CPS. Disk: preprocess 503/504 dan cache uv/pip dihapus atas persetujuan (2026-12-11).
 - **2026-12-10 s.d. 12-11 (training pertama di PC RTX 5090)** Lingkungan disiapkan (venv Python 3.12, torch 2.11.0+cu128 dengan sm_120, nnunetv2 2.8.1, torchvision build cu128), data KiTS23 diverifikasi (489 CT, tumor 489, kista 248, IPL), smoke test GPU lulus. Dataset 502 dan 501 dibangun dan di-preprocess; preprocess 501 kena OOM tiga kali pada `kits23_00223` (556 juta voxel setelah resample, worker ±28 GB) dan selesai setelah swap ditambah 16 GB dan dijalankan di luar pengawasan systemd-oomd (`~/nnunet/preprocess_resume.py`, kasus yang sama dengan 502 di-hardlink; isi terbukti identik). Benchmark 19,1 detik/epoch. `2_25persen` (86 CT, 500 epoch, 3,25 jam) dan `1b_100persen_500ep` (342 CT, 500 epoch; validasi akhir sempat gagal karena `gt_segmentations` 501 tidak dibuat, diulang dengan `--resume`) selesai tanpa NaN. Dice validasi nnU-Net (73 CT val, ginjal+massa / massa / tumor): 25% = 0,9607 / 0,8093 / 0,7513; 100% = 0,9606 / 0,8137 / 0,7675. Celah 100% − 25% per CT kecil: −0,0001 / +0,0044 / +0,0162. Dibanding `knowledge.md` §4 (nnU-Net 5-fold 100% label 0,967 / 0,837 / 0,797; split berbeda) keduanya sedikit di bawah, dan 1b masuk rentang perkiraan Cowork untuk S4. Akibat untuk rencana: ruang perbaikan semi-supervised di split ini kecil (terutama tumor, ±0,016), sehingga perlu dipertimbangkan bersama pembimbing (mis. pakai 1000 epoch, subset label lebih kecil, atau metrik per CT/NSD). W&B: project `kits23-ssl` (entity `jeremymattathiasmboe-ai-research`). Lanjut: pseudo-label 256 CT dan training 3a/3b (`~/nnunet/chain_pl.sh`).
 - **2026-12-01 (layout KiTS23 di PC training)** Data di PC training berbentuk asli KiTS23: `kits23/dataset/case_XXXXX/{imaging,segmentation}.nii.gz`. `data.build_dataset_folder` kini membaca bentuk itu dari `config.KITS23_DIR` (placeholder `ISI_PATH_KE/kits23/dataset`, atau variabel lingkungan `KITS23_DIR`; pesan galat jelas bila belum diisi). RCC-AID opsional lewat `config.RCCAID_DIR`. `dataset/` tidak perlu disalin ke PC training; cukup `code/` dan `splits/`, lalu `0_setup/01` membangun `dataset/` dari KiTS23 asli. ID kasus tidak berubah (`kits23_00000`…), jadi `splits/` tetap berlaku. Uji mandiri `common.data` lulus dengan layout baru; smoke test penuh belum diulang (RAM PC rendah).
 

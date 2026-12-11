@@ -1,0 +1,21 @@
+{
+  "scenario": "3a_pseudolabel_semua_10",
+  "s_code": "S2-10",
+  "dataset": "Dataset508_KiTS23_PL_semua_10",
+  "trainer": "nnUNetTrainer_500epochs",
+  "epochs": 500,
+  "plans": "nnUNetPlans",
+  "configuration": "3d_fullres",
+  "fold": 0,
+  "seed_split": 42,
+  "nnunetv2_pinned": "2.8.1",
+  "resume": false,
+  "command": "nnUNetv2_train 508 3d_fullres 0 -tr nnUNetTrainer_500epochs -p nnUNetPlans -device cuda",
+  "wandb_project": "kits23-ssl",
+  "wandb_entity": null,
+  "split_sha256": {
+    "split.json": "514e7f9b8b6654c9e92c23f8ce2e42152eae6bec97dfd943394fcdba27b33d26",
+    "labeled_25.json": "e608b34e664a5c51b1a81da0b6816bc83d3dd5ce9850e8659d361b73bbf6481c",
+    "labeled_10.json": "02e903115dcea5d08c2186a3e883836ead3e964b1d03936dc68ae9fd703b8386"
+  }
+}

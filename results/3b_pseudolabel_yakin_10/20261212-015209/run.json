@@ -1,0 +1,20 @@
+{
+  "scenario": "3b_pseudolabel_yakin_10",
+  "run_id": "20261212-015209",
+  "status": "done",
+  "final": false,
+  "started": "2026-12-12T01:52:09",
+  "finished": "2026-12-12T05:07:50",
+  "duration_s": 11742,
+  "host": "kcv-5090",
+  "python": "3.12.16",
+  "versions": {
+    "nnunetv2": "2.8.1",
+    "torch": "2.11.0+cu128",
+    "nibabel": "5.5.0",
+    "numpy": "2.5.5"
+  },
+  "gpu": "NVIDIA GeForce RTX 5090, 32607 MiB",
+  "returncode": 0,
+  "path_fold_dir": "/home/kcv-5090/nnunet/results/Dataset509_KiTS23_PL_yakin_10/nnUNetTrainer_500epochs__nnUNetPlans__3d_fullres/fold_0"
+}
