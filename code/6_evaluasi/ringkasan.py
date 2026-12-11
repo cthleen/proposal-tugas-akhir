@@ -100,66 +100,126 @@ def paired(a, b):
     return out
 
 
+def dist(csv_path, key):
+    """(>=0,9, 0,5-0,9, <0,5) jumlah CT untuk satu kolom Dice di csv per CT."""
+    import csv
+    x = [float(r[key]) for r in csv.DictReader(open(csv_path))]
+    return sum(v >= 0.9 for v in x), sum(0.5 <= v < 0.9 for v in x), sum(v < 0.5 for v in x), statistics.median(x)
+
+
 def main():
     rows = [r for r in (scenario_row(sc) for sc in config.SCENARIOS) if r]
-    L = ["# Ringkasan hasil", "",
-         f"Dibuat otomatis oleh `code/6_evaluasi/ringkasan.py` ({datetime.now():%Y-%m-%d %H:%M}). Jangan diedit manual.",
-         "", "Dice = Dice validasi nnU-Net di **73 CT val** (split `splits/split.json`, TTA nyala, `checkpoint_final`), "
-         "region-based: ginjal+massa = label {1,2,3}, massa = {2,3}, tumor = {2}. Data test belum disentuh.", "",
-         "## Skenario", "",
-         "| Skenario | Kode | Data latih | Status | Durasi | Dice ginjal+massa | Dice massa | Dice tumor | Rata-rata | "
-         "Epoch terbaik (EMA) | Detik/epoch (median) | Folder | W&B |",
-         "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
-    for r in rows:
-        d = r["dice"]
-        L.append(f"| `{r['sc']}` | {r['s'] or '–'} | {r['desc']} | {r['status']}"
-                 f"{' (' + ' → '.join(r['statuses']) + ')' if len(r['statuses']) > 1 else ''} | {fmt(r['dur_h'], 2)} jam | "
-                 + " | ".join(fmt(d[k]) if k in d else "–" for k in ("ginjal+massa", "massa", "tumor", "rata-rata"))
-                 + f" | {r['best_ep'] if r['best_ep'] is not None else '–'} ({fmt(r['best'], 3) if r['best'] else '–'}) | "
-                 f"{fmt(r['t_med'], 1) if r['t_med'] else '–'} | `{r['folder']}` | {r['wandb']} |")
-    L += ["", "Epoch terbaik = epoch dengan EMA pseudo-Dice tertinggi selama training (patch, bukan CT utuh); "
-          "model yang dievaluasi tetap `checkpoint_final` (epoch terakhir).", ""]
     by = {r["sc"]: r for r in rows}
+    lr = runlog.latest_run("2_25persen")
+    pl_dir = lr / "pseudolabel" if lr else None
+    rep = json.loads((pl_dir / "report.json").read_text()) if pl_dir and (pl_dir / "report.json").exists() else None
+    KEYS = ("ginjal+massa", "massa", "tumor")
+
+    def cells(vals):
+        vals = list(vals)
+        return " | ".join(fmt(v, 3) for v in vals) + f" | {fmt(statistics.mean(vals), 3)}"
+
+    L = ["# Ringkasan hasil: segmentasi ginjal, tumor, kista (KiTS23, nnU-Net 3d_fullres)", "",
+         f"_Dibuat otomatis oleh `code/6_evaluasi/ringkasan.py` ({datetime.now():%Y-%m-%d %H:%M}); jangan diedit manual._", "",
+         "## Istilah singkat", "",
+         "- **Dice**: kemiripan prediksi dengan ground truth (mask asli dari dokter), 0 = meleset total, 1 = sama persis. "
+         "Di tabel ini Dice dihitung per CT lalu dirata-rata.",
+         "- **Region**: *ginjal+massa* = seluruh ginjal termasuk tumor dan kista; *massa* = tumor + kista; *tumor* = tumor saja.",
+         "- **Model 25%**: nnU-Net dilatih dengan 86 CT berlabel. **Model 100%**: dilatih dengan 342 CT berlabel "
+         "(86 + 256). Keduanya 500 epoch.",
+         "- **Pseudo-label**: prediksi model 25% pada 256 CT yang diperlakukan sebagai *tanpa label*; dipakai sebagai "
+         "label pengganti untuk melatih skenario 3a/3b.",
+         "- **Skor u**: tingkat keraguan model per CT (berapa banyak voxel dengan probabilitas 0,1–0,9), dihitung tanpa "
+         "melihat ground truth. u kecil = model yakin.",
+         "- **TTA** (test-time augmentation): CT diprediksi 8 kali (asli + dibalik di tiap sumbu) lalu dirata-rata. "
+         "*Nyala* untuk evaluasi resmi; *mati* untuk pseudo-label (8× lebih cepat, probabilitas murni untuk skor u).",
+         "- **73 CT val**: data uji yang sama untuk semua model; tidak pernah dipakai melatih model mana pun. "
+         "Data test (74 CT) belum disentuh.", "",
+         "## Tabel utama: semua dibandingkan dengan ground truth", "",
+         "| # | Model | Diuji pada | n CT | TTA | Untuk apa | Dice ginjal+massa | Dice massa | Dice tumor | Rata-rata |",
+         "|---|---|---|---|---|---|---|---|---|---|"]
+    n = 0
+
+    def add(model, data, cnt, tta, purpose, vals):
+        nonlocal n
+        n += 1
+        L.append(f"| {n} | {model} | {data} | {cnt} | {tta} | {purpose} | {cells(vals)} |")
+
+    if "2_25persen" in by and by["2_25persen"]["dice"]:
+        add("**25%** (86 CT asli)", "73 CT val", 73, "nyala", "batas bawah", (by["2_25persen"]["dice"][k] for k in KEYS))
+    if "1b_100persen_500ep" in by and by["1b_100persen_500ep"]["dice"]:
+        add("**100%** (342 CT asli)", "73 CT val", 73, "nyala", "batas atas", (by["1b_100persen_500ep"]["dice"][k] for k in KEYS))
+    for sc, name in (("3a_pseudolabel_semua", "**3a**: 86 asli + 256 pseudo-label"),
+                     ("3b_pseudolabel_yakin", "**3b**: 86 asli + 128 pseudo-label paling yakin")):
+        if sc in by and by[sc]["dice"]:
+            add(name, "73 CT val", 73, "nyala", "eksperimen pseudo-label", (by[sc]["dice"][k] for k in KEYS))
+    if rep:
+        dk = ("dice_KM", "dice_M", "dice_T")
+        add("25%", "73 CT val", rep["val"]["n"], "mati", "cek skor u", (rep["val"]["dice_mean"][k] for k in dk))
+        u = rep["unlabeled"]
+        add("25% → **pseudo-label**", "256 CT (data latih 3a)", u["n"], "mati", "kualitas pseudo-label 3a",
+            (u["dice_mean"][k] for k in dk))
+        if "selected" in u:
+            add("25% → pseudo-label", "128 CT u terkecil (data latih 3b)", 128, "mati", "kualitas pseudo-label 3b",
+                (u["selected"][k] for k in dk))
+            add("25% → pseudo-label", "128 CT u terbesar (dibuang di 3b)", 128, "mati", "pembanding seleksi",
+                (u["discarded"][k] for k in dk))
+    pending = [sc for sc in ("3a_pseudolabel_semua", "3b_pseudolabel_yakin") if not (sc in by and by[sc]["dice"])]
+    L += ["", "Cara membaca:",
+          "- Baris 1–2 (dan 3a/3b bila sudah ada) memakai data dan TTA yang sama, jadi bisa dibandingkan langsung. "
+          "Tujuan 3a/3b: mendekati baris 100% dengan hanya 86 CT berlabel asli.",
+          "- Baris *pseudo-label* menunjukkan seberapa benar label pengganti yang dipakai untuk melatih 3a/3b "
+          "(dibandingkan dengan mask asli 256 CT itu; mask asli hanya dibuka untuk evaluasi ini, tidak untuk melatih "
+          "atau memilih CT)."]
+    if pending:
+        L.append(f"- Belum ada hasil: {', '.join('`' + p + '`' for p in pending)} (sedang/akan dilatih).")
+    L.append("")
+
     if "2_25persen" in by and "1b_100persen_500ep" in by and by["2_25persen"]["per_case"] and by["1b_100persen_500ep"]["per_case"]:
         a, b = by["2_25persen"], by["1b_100persen_500ep"]
-        L += ["## 25% vs 100% label (500 epoch), per CT di 73 CT val yang sama", "",
+        L += ["## 25% vs 100%: selisih per CT (73 CT val yang sama)", "",
               "| Region | Dice 25% | Dice 100% | Selisih rata-rata (100% − 25%) | Median selisih | CT 100% lebih baik | "
-              "CT 25% lebih baik | n |", "|---|---|---|---|---|---|---|---|"]
-        for reg, (mean, med, pos, neg, n) in paired(a, b).items():
-            L.append(f"| {reg} | {fmt(a['dice'][reg])} | {fmt(b['dice'][reg])} | {fmt(mean)} | {fmt(med)} | {pos} | {neg} | {n} |")
-        L.append("")
-    rep = None
-    lr = runlog.latest_run("2_25persen")
-    if lr and (lr / "pseudolabel" / "report.json").exists():
-        rep = json.loads((lr / "pseudolabel" / "report.json").read_text())
-    if rep:
-        L += ["## Pseudo-label dari model 25% (TTA mati)", "",
-              "Prediksi model `2_25persen` dibandingkan dengan mask asli KiTS23 (mask 256 CT tanpa label hanya dipakai "
-              "untuk evaluasi ini, tidak untuk melatih atau memilih). Skor u = ketidakpastian (knowledge.md §3.5); "
-              "Spearman negatif = skor u kecil ↔ Dice tinggi (harapan ρ ≤ −0,3).", "",
-              "| Bagian | n | Dice ginjal+massa | Dice massa | Dice tumor | Spearman u vs Dice (massa+tumor)/2 | p | F_T = 0 |",
-              "|---|---|---|---|---|---|---|---|"]
-        for part, v in rep.items():
-            dm = v["dice_mean"]
-            L.append(f"| {part} | {v['n']} | {fmt(dm['dice_KM'])} | {fmt(dm['dice_M'])} | {fmt(dm['dice_T'])} | "
-                     f"{fmt(v['spearman_u_vs_diceMT'], 3)} | {v['p']} | {v['F_T_nol']} |")
-        u = rep.get("unlabeled", {})
-        if "selected" in u:
-            L += ["", "| 256 CT tanpa label | Dice ginjal+massa | Dice massa | Dice tumor |", "|---|---|---|---|"]
-            for g, name in (("selected", "128 terpilih (u terkecil, dipakai 3b)"), ("discarded", "128 terbuang")):
-                L.append(f"| {name} | " + " | ".join(fmt(u[g][k]) for k in ("dice_KM", "dice_M", "dice_T")) + " |")
-        L.append("")
-    L += ["## Angka referensi (knowledge.md §4; split dan data berbeda, bukan perbandingan langsung)", "",
-          "| Referensi | ginjal+massa | massa | tumor |", "|---|---|---|---|"]
-    L += [f"| {n} | {fmt(a, 3)} | {fmt(b, 3)} | {fmt(c, 3)} |" for n, a, b, c in REF]
-    L += ["", "## Keanehan per skenario", ""]
+              "CT 25% lebih baik |", "|---|---|---|---|---|---|---|"]
+        for reg, (mean, med, pos, neg, cnt) in paired(a, b).items():
+            L.append(f"| {reg} | {fmt(a['dice'][reg])} | {fmt(b['dice'][reg])} | {fmt(mean)} | {fmt(med)} | {pos} | {neg} |")
+        L += ["", "Celah 25% → 100% kecil (tumor ±0,016), jadi ruang perbaikan untuk metode semi-supervised di split ini juga kecil.", ""]
+
+    if rep and (pl_dir / "dice_unlabeled.csv").exists():
+        L += ["## Kualitas pseudo-label: sebaran Dice per CT (256 CT, model 25%, TTA mati)", "",
+              "| Region | Median | CT Dice ≥ 0,9 (bagus) | CT 0,5–0,9 (sedang) | CT < 0,5 (jelek) |", "|---|---|---|---|---|"]
+        for k, name in (("dice_KM", "ginjal+massa"), ("dice_M", "massa"), ("dice_T", "tumor")):
+            hi, mid, lo, med = dist(pl_dir / "dice_unlabeled.csv", k)
+            L.append(f"| {name} | {fmt(med, 3)} | {hi} | {mid} | {lo} |")
+        L += ["", f"Skor u sebagai penyaring: Spearman u vs Dice (massa+tumor)/2 = {fmt(rep['unlabeled']['spearman_u_vs_diceMT'], 3)} "
+              f"di 256 CT dan {fmt(rep['val']['spearman_u_vs_diceMT'], 3)} di 73 CT val (target rencana ≤ −0,3). "
+              f"CT tanpa prediksi tumor sama sekali: {rep['unlabeled']['F_T_nol']} dari 256 (otomatis dibuang di 3b). "
+              f"File per CT: `results/2_25persen/{lr.name}/pseudolabel/` (`dice_unlabeled.csv`, `u_unlabeled.csv`, `selected.json`).", ""]
+
+    L += ["## Detail run", "",
+          "| Skenario | Kode | Data latih | Status | Durasi | Epoch terbaik (EMA) | Detik/epoch | Folder | W&B |",
+          "|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
-        notes = []
+        L.append(f"| `{r['sc']}` | {r['s'] or '–'} | {r['desc']} | {r['status']}"
+                 f"{' (' + ' → '.join(r['statuses']) + ')' if len(r['statuses']) > 1 else ''} | {fmt(r['dur_h'], 2)} jam | "
+                 f"{r['best_ep'] if r['best_ep'] is not None else '–'} ({fmt(r['best'], 3) if r['best'] else '–'}) | "
+                 f"{fmt(r['t_med'], 1) if r['t_med'] else '–'} | `{r['folder']}` | {r['wandb']} |")
+    L += ["", "Epoch terbaik = EMA pseudo-Dice tertinggi saat training (dihitung di patch; untuk 3a/3b sebagian patch "
+          "val-nya ikut pseudo-label, jadi tidak setara antarskenario). Yang dievaluasi selalu `checkpoint_final`.", ""]
+    notes = []
+    for r in rows:
+        x = []
         if r["nan"]:
-            notes.append("ada 'nan' di log training")
+            x.append("ada 'nan' di log training")
         if len(r["statuses"]) > 1:
-            notes.append(f"{len(r['statuses'])} run ({', '.join(r['runs'])}; status {' → '.join(r['statuses'])})")
-        L.append(f"- `{r['sc']}`: " + ("; ".join(notes) if notes else "tidak ada NaN; satu run"))
+            x.append(f"{len(r['statuses'])} run ({', '.join(r['runs'])}; status {' → '.join(r['statuses'])})")
+        if x:
+            notes.append(f"- `{r['sc']}`: " + "; ".join(x))
+    if notes:
+        L += ["Catatan run:", *notes, ""]
+
+    L += ["## Angka referensi luar (knowledge.md §4; split dan data berbeda, bukan perbandingan langsung)", "",
+          "| Referensi | ginjal+massa | massa | tumor |", "|---|---|---|---|"]
+    L += [f"| {nm} | {fmt(a, 3)} | {fmt(b, 3)} | {fmt(c, 3)} |" for nm, a, b, c in REF]
     (config.RESULTS / "README.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print(config.RESULTS / "README.md")
 
