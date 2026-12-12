@@ -25,3 +25,6 @@ predictions/
 *.pth
 *.npz
 *.pkl
+
+# Hasil run (results/) tidak di main; disimpan di branch hasil-pseudolabel
+results/

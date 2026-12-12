@@ -213,9 +213,27 @@ def write_splits(dest=None, splits_dir=None):
     return {k: (len(v), cyst(v)) for k, v in {**split, **lab}.items()}  # (jumlah CT, yang berkista)
 
 
-def load_splits(splits_dir=None):
+def load_splits(splits_dir=None, labels="25"):
+    """(split, subset berlabel). labels="25" -> labeled_25.json (86 CT); "10" -> labeled_10.json (34 CT, nested)."""
     d = Path(splits_dir or config.SPLITS)
-    return json.loads((d / "split.json").read_text(encoding="utf-8")), json.loads((d / "labeled_25.json").read_text(encoding="utf-8"))
+    return (json.loads((d / "split.json").read_text(encoding="utf-8")),
+            json.loads((d / config.LABEL_FILES[labels]).read_text(encoding="utf-8")))
+
+
+def write_labeled_10(dest=None, splits_dir=None):
+    """Tulis splits/labeled_10.json: 34 CT dipilih DI DALAM 86 CT labeled_25 (stratifikasi dan seed sama);
+    unlabeled = 342 - 34 = 308. Tidak mengubah split.json / labeled_25.json. Menolak menimpa file yang sudah ada."""
+    d = Path(splits_dir or config.SPLITS)
+    out = d / config.LABEL_FILES["10"]
+    if out.exists():
+        raise FileExistsError(f"{out} sudah ada; tidak ditimpa")
+    split, lab25 = load_splits(d)
+    sub = pick_labeled(lab25["labeled"], load_stats(dest), n=config.N_LABELED_10)
+    lab = {"labeled": sub["labeled"], "unlabeled": sorted(set(split["train"]) - set(sub["labeled"]))}
+    assert set(lab["labeled"]) <= set(lab25["labeled"]) and len(lab["unlabeled"]) == len(split["train"]) - config.N_LABELED_10
+    meta = {"seed": config.SEED, "sources": list(config.SOURCES), "nested_in": config.LABEL_FILES["25"]}
+    out.write_text(json.dumps({**meta, **lab}, indent=1), encoding="utf-8")
+    return out
 
 
 # ---------- dataset nnU-Net ----------
@@ -223,6 +241,7 @@ def load_splits(splits_dir=None):
 def members(key, split, lab, selected=None):
     """Anggota dataset nnU-Net: real = label asli; pseudo = label dari model; empty = tanpa label (mask kosong)."""
     real_all, val = split["train"], split["val"]
+    key = {"10persen": "25persen", "pl_semua_10": "pl_semua", "pl_yakin_10": "pl_yakin"}.get(key, key)  # lab = labeled_10
     if key == "100persen":
         return {"real": real_all, "pseudo": [], "empty": [], "val": val}
     if key == "25persen":
