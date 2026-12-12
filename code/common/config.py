@@ -78,6 +78,8 @@ DATASETS = {
     "pl_yakin_10": (509, "KiTS23_PL_yakin_10"),   # 34 asli + 154 pseudo-label paling yakin + 73 val
 }
 PLANS_SOURCE = "25persen"
+# Preprocessed dataset yang dipakai ulang untuk dataset turunan (gambar identik, plans sama): 342 train + 73 val, label asli.
+PREP_REUSE_SOURCE = "100persen"
 
 # Skenario: id folder (sama di results/; code/ memakai folder induknya) -> dataset dan trainer.
 # Kode S = nama di dokumen rencana 26-27 Nov.
