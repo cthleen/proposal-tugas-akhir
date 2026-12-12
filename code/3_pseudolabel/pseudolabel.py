@@ -204,7 +204,7 @@ if __name__ == "__main__":
     ap.add_argument("cmd", choices=["predict", "dice", "select", "report"])
     ap.add_argument("part", nargs="?", choices=["val", "unlabeled"])
     ap.add_argument("--batch", type=int, default=16)
-    ap.add_argument("--scenario", default="2_25persen", choices=["2_25persen", "2_10persen"])
+    ap.add_argument("--scenario", default="2_25persen", choices=[s for s in config.SCENARIOS if s.startswith("2_")])
     a = ap.parse_args()
     SCENARIO = a.scenario
     if a.cmd in ("predict", "dice") and not a.part:

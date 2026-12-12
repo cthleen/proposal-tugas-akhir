@@ -92,6 +92,8 @@ Rumusan masalah [Cowork]:
 
 Keputusan Cathleen 2026-11-29: kontrol **S2-acak dikeluarkan**; hanya S2 (3a) dan S2+ (3b). Akibatnya kenaikan S2+ atas S2 tidak bisa dipisahkan dari efek jumlah data (128 vs 256 pseudo-label); tulis sebagai keterbatasan.
 
+Keputusan Cathleen 2026-12-12 (sebelum training, setelah melihat hasil val lengan 10%): **lengan 10% diulang dengan 3 subset label** (seed subset 42 = run lama, 8760 dan 432 baru; diundi `secrets.randbelow(10000)`, cadangan 4215). Per seed: 34 CT dipilih ulang di dalam 86 CT 25% (stratifikasi sama; irisan dengan seed 42: 11 dan 14 CT), baseline `2_10persen_s<seed>`, pseudo-label dan skor u dari model itu, `3b_pseudolabel_yakin_10_s<seed>` (154 paling yakin). 3a tidak diulang. Dataset 510–513, `splits/labeled_10_s<seed>.json`, kode `code/3_pseudolabel/seed_10.py`. Alasan: klaim "seleksi membantu saat label sedikit" harus berlaku untuk subset lain, bukan hanya 34 CT seed 42; subset baru juga memuat variasi training ulang. Laporan: selisih 3b − 10% per seed (CI bootstrap per pasien) dan rata-rata ± rentang, tanpa uji-p antar seed. Keterbatasan: subset diambil dari 86 CT yang sama sehingga saling beririsan. Kontrol acak (S2-acak) dan Mean Teacher/CPS 10% belum diputuskan.
+
 Paket [Cowork, disesuaikan]: minimal = S1, S2, S4; disarankan = S1, S2, S2+, S4; lengkap = disarankan + Mean Teacher/CPS. Plan lain di dokumen 26 Nov: C = kurva fraksi label (10%, 50%) dan pengulangan 3 subset 25%; E = hemat komputasi; F = uji eksternal data primer.
 
 ### 3.5 Seleksi pseudo-label per CT (S2+) [Cowork, `metode-seleksi-pseudolabel.md`, 27 Nov]

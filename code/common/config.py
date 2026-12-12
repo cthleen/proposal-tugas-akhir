@@ -104,6 +104,23 @@ SCENARIOS = {
                                 "desc": "34 asli + 154 pseudo-label paling yakin (model 10%)"},
 }
 
+# Pengulangan lengan 10% dengan subset label lain (keputusan 2026-12-12, sebelum training): seed diundi acak sekali
+# (secrets.randbelow(10000) -> 8760, 432, 4215). Seed 42 = run lengan 10% yang sudah ada (labeled_10.json, 507-509).
+# Per seed: 34 CT dipilih ulang di dalam 86 CT 25% (stratifikasi sama), baseline 10%, pseudo-label model itu sendiri,
+# 3b (154 paling yakin). 3a tidak diulang (sudah jelas merugikan). 4215 = cadangan bila satu seed gagal.
+SEEDS_10 = (42, 8760, 432)
+SEED_10_SPARE = 4215
+for _i, _seed in enumerate(SEEDS_10[1:]):
+    _t = f"_s{_seed}"
+    LABEL_FILES["10" + _t] = f"labeled_10{_t}.json"
+    DATASETS["10persen" + _t] = (510 + 2 * _i, "KiTS23_10persen" + _t)
+    DATASETS["pl_yakin_10" + _t] = (511 + 2 * _i, "KiTS23_PL_yakin_10" + _t)
+    SCENARIOS["2_10persen" + _t] = {**SCENARIOS["2_10persen"], "dataset": "10persen" + _t, "labels": "10" + _t,
+                                   "desc": f"34 CT berlabel (subset seed {_seed}), 500 epoch; pembuat pseudo-label"}
+    SCENARIOS["3b_pseudolabel_yakin_10" + _t] = {**SCENARIOS["3b_pseudolabel_yakin_10"], "dataset": "pl_yakin_10" + _t,
+                                                 "labels": "10" + _t,
+                                                 "desc": f"34 asli + 154 pseudo-label paling yakin (subset seed {_seed})"}
+
 # Bagian data yang diprediksi: default TTA dan probabilitas (rencana: TTA nyala untuk evaluasi, mati untuk pseudo-label).
 PREDICT_DEFAULTS = {
     "val": {"tta": True, "probs": False},
