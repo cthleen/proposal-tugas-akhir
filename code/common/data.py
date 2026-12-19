@@ -243,7 +243,15 @@ def members(key, split, lab, selected=None):
     """Anggota dataset nnU-Net: real = label asli; pseudo = label dari model; empty = tanpa label (mask kosong)."""
     real_all, val = split["train"], split["val"]
     key = re.sub(r"_s\d+$", "", key)  # varian seed: anggotanya ditentukan lab (labeled_10_s<seed>.json)
-    key = {"10persen": "25persen", "pl_semua_10": "pl_semua", "pl_yakin_10": "pl_yakin"}.get(key, key)  # lab = labeled_10
+    key = {
+        "10persen": "25persen",
+        "pl_semua_10": "pl_semua",
+        "pl_yakin_10": "pl_yakin",
+        "plstab_10": "pl_yakin",
+        "stpp_10": "pl_yakin",
+        "pl_acak_10": "pl_yakin",
+        "ssl_10": "ssl",
+    }.get(key, key)
     if key == "100persen":
         return {"real": real_all, "pseudo": [], "empty": [], "val": val}
     if key == "25persen":
@@ -252,7 +260,7 @@ def members(key, split, lab, selected=None):
         return {"real": lab["labeled"], "pseudo": lab["unlabeled"], "empty": [], "val": val}
     if key == "pl_yakin":
         if selected is None:
-            raise ValueError("pl_yakin butuh daftar CT terpilih (selected)")
+            raise ValueError("dataset seleksi pseudo-label butuh daftar CT terpilih (selected)")
         return {"real": lab["labeled"], "pseudo": sorted(selected), "empty": [], "val": val}
     if key == "ssl":
         return {"real": lab["labeled"], "pseudo": [], "empty": lab["unlabeled"], "val": val}
@@ -307,10 +315,21 @@ def write_splits_final(key, folds, preprocessed=None):
     return folder / "splits_final.json"
 
 
-def build_pred_inputs(split, lab, raw=None, data=None):
-    """nnUNet_raw/_pred_inputs/{val,test,unlabeled}/<id>_0000.nii.gz untuk nnUNetv2_predict (hardlink)."""
+def build_pred_inputs(split, lab=None, raw=None, data=None, include_test=False, include_unlabeled=False):
+    """nnUNet_raw/_pred_inputs/{val[,unlabeled][,test]}/<id>_0000.nii.gz untuk nnUNetv2_predict (hardlink).
+
+    Secara default HANYA membangun `val` agar 74 CT holdout uji tetap terisolasi dari alur setup rutin.
+    Tambahkan `include_unlabeled=True` bila perlu folder `unlabeled`, dan `include_test=True` (CLI: `--include-test`)
+    HANYA saat evaluasi akhir.
+    """
     data, raw = Path(data or config.DATASET), Path(raw or config.NNUNET_RAW)
-    parts = {"val": split["val"], "test": split["test"], "unlabeled": lab["unlabeled"]}
+    parts = {"val": split["val"]}
+    if include_unlabeled:
+        if lab is None:
+            raise ValueError("include_unlabeled=True memerlukan argumen lab")
+        parts["unlabeled"] = lab["unlabeled"]
+    if include_test:
+        parts["test"] = split["test"]
     for part, ids in parts.items():
         for cid in ids:
             _link_or_copy(data / "image" / f"{cid}.nii.gz", raw / "_pred_inputs" / part / f"{cid}_0000.nii.gz")
@@ -398,7 +417,16 @@ def _demo():
         pre = tmp / "pre"
         (pre / f"Dataset{did:03d}_{name}").mkdir(parents=True)
         assert write_splits_final("ssl", folds, pre).exists()
-        assert len(list(build_pred_inputs(split, lab, raw, ds)["unlabeled"].iterdir())) == 5
+        # Isolasi data uji: build_pred_inputs() secara default HANYA membangun val (tidak menyentuh test!)
+        p_def = build_pred_inputs(split, lab, raw, ds)
+        assert set(p_def) == {"val"} and len(list(p_def["val"].iterdir())) == 2
+        assert not (raw / "_pred_inputs" / "test").exists()
+        assert not (raw / "_pred_inputs" / "unlabeled").exists()
+        p_unl = build_pred_inputs(split, lab, raw, ds, include_unlabeled=True)
+        assert set(p_unl) == {"val", "unlabeled"} and len(list(p_unl["unlabeled"].iterdir())) == 5
+        assert not (raw / "_pred_inputs" / "test").exists()
+        p_test = build_pred_inputs(split, lab, raw, ds, include_test=True)
+        assert "test" in p_test and len(list(p_test["test"].iterdir())) == 2
     print("data OK")
 
 
@@ -410,5 +438,16 @@ if __name__ == "__main__":
         compute_case_stats()
     elif cmd == "split":
         print(write_splits())
+    elif cmd == "pred-inputs":
+        import argparse
+        ap = argparse.ArgumentParser()
+        ap.add_argument("cmd")
+        ap.add_argument("--labels", default="10", choices=list(config.LABEL_FILES))
+        ap.add_argument("--include-unlabeled", action="store_true")
+        ap.add_argument("--include-test", action="store_true",
+                        help="HANYA untuk evaluasi akhir: buka 74 CT holdout test ke _pred_inputs/test")
+        a = ap.parse_args()
+        sp, lb = load_splits(labels=a.labels)
+        print(build_pred_inputs(sp, lb, include_test=a.include_test, include_unlabeled=a.include_unlabeled))
     else:
         _demo()

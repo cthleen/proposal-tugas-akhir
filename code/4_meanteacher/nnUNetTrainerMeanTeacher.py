@@ -44,19 +44,25 @@ class nnUNetTrainerMeanTeacher(nnUNetTrainerSSLBase):
 
     def train_step(self, batch):
         data = batch["data"].to(self.device, non_blocking=True)
-        target = [t.to(self.device, non_blocking=True) for t in batch["target"]]
         nl = batch["n_labeled"]
+        target = self._prepare_labeled_target(batch["target"], nl)
         self.optimizer.zero_grad(set_to_none=True)
         with autocast(self.device.type, enabled=True) if self.device.type == "cuda" else dummy_context():
             out = self.network(data)  # daftar keluaran deep supervision; out[0] = resolusi penuh
-            sup = self.loss([o[:nl] for o in out], [t[:nl] for t in target])
+            if isinstance(out, (list, tuple)):
+                sup = self.loss([o[:nl] for o in out], target)
+                logits_u = out[0][nl:].float()
+            else:
+                sup = self.loss(out[:nl], target)
+                logits_u = out[nl:].float()
             unl = data[nl:]
             with torch.no_grad():
                 noise = torch.clamp(torch.randn_like(unl) * self.noise_std, -self.noise_clip, self.noise_clip)
                 p_teacher = self._probs(self.teacher(unl + noise).float())
-            p_student = self._probs(out[0][nl:].float())
+            p_student = self._probs(logits_u)
             cons = torch.mean((p_student - p_teacher) ** 2)
-            l = sup + self.cons_max * self.ramp() * cons
+            w = self.cons_max * self.ramp()
+            l = sup + w * cons
         if self.grad_scaler is not None:
             self.grad_scaler.scale(l).backward()
             self.grad_scaler.unscale_(self.optimizer)
@@ -68,6 +74,11 @@ class nnUNetTrainerMeanTeacher(nnUNetTrainerSSLBase):
             torch.nn.utils.clip_grad_norm_(self.network.parameters(), 12)
             self.optimizer.step()
         self._ema_update()
+        self._log_diag(
+            sup_loss=sup.detach().item(),
+            unsup_loss=cons.detach().item(),
+            weighted_unsup=(w * cons.detach()).item(),
+        )
         return {"loss": l.detach().cpu().numpy()}
 
     def save_checkpoint(self, filename):
@@ -77,10 +88,18 @@ class nnUNetTrainerMeanTeacher(nnUNetTrainerSSLBase):
 
     def load_checkpoint(self, filename_or_checkpoint):
         super().load_checkpoint(filename_or_checkpoint)
-        if isinstance(filename_or_checkpoint, str) and isfile(filename_or_checkpoint + ".teacher"):
-            ck = torch.load(filename_or_checkpoint + ".teacher", map_location=self.device, weights_only=False)
-            self.teacher.load_state_dict(ck["teacher"])
-            self._step = ck["step"]
+        if isinstance(filename_or_checkpoint, str):
+            sidecar = filename_or_checkpoint + ".teacher"
+            if isfile(sidecar):
+                ck = torch.load(sidecar, map_location=self.device, weights_only=False)
+                self.teacher.load_state_dict(ck["teacher"])
+                self._step = ck["step"]
+            elif self.current_epoch > 0:
+                raise FileNotFoundError(
+                    f"MeanTeacher resume gagal: sidecar teacher tidak ditemukan ({sidecar}) pada epoch {self.current_epoch}"
+                )
+            else:
+                self._step = 0
         else:
             self._step = self.current_epoch * self.num_iterations_per_epoch
 

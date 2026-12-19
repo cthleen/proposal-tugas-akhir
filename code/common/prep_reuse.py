@@ -10,9 +10,19 @@ dataset_name). Per kasus di nnUNet_raw/<target>:
            _seg.b2nd ditulis oleh nnUNetDatasetBlosc2.save_case (parameter blosc2 sama dengan run_case_save)
   lainnya: galat (tidak pernah diam-diam preprocess penuh)
 Lalu gt_segmentations/<case>.nii.gz = hardlink labelsTr target (seperti nnUNetv2_preprocess).
-Bisa dilanjutkan (kasus lengkap dilewati), tidak pernah menimpa file. Uji mandiri (nnU-Net asli, data sintetis):
+
+Anti-cache basi:
+- Sebelum `_run`, memeriksa `samefile` `gt_segmentations/` dan memverifikasi manifest checksum
+  (`_prep_reuse_manifest.json`: sha256, ukuran, mtime, path, dan kind sumber label setiap kasus).
+- Jika `labelsTr` berubah (mis. pseudo-label dari S-10 baru menggantikan S-10 lama) atau manifest belum ada/tidak cocok,
+  cache lama kasus tersebut dihapus secara eksplisit sebelum `_run` sehingga WAJIB di-preprocess ulang (tidak pernah
+  diam-diam dilewati). Kasus yatim (tidak lagi terpilih) juga dibersihkan.
+
+Uji mandiri (nnU-Net asli, data sintetis):
     python -m common.prep_reuse
 """
+import hashlib
+import json
 import multiprocessing
 import os
 import shutil
@@ -23,6 +33,7 @@ import numpy as np
 from . import config
 
 _TMP = ".__reuse_tmp"
+_MANIFEST = "_prep_reuse_manifest.json"
 
 
 def _plans(pre_ds):
@@ -34,8 +45,7 @@ def _plans(pre_ds):
 
 def check_plans(src_pre, dst_pre):
     """Plans sumber dan target harus identik selain dataset_name."""
-    import json
-    a, b = (json.loads((d / f"{config.PLANS}.json").read_text()) for d in (src_pre, dst_pre))
+    a, b = (json.loads((d / f"{config.PLANS}.json").read_text(encoding="utf-8")) for d in (src_pre, dst_pre))
     a.pop("dataset_name"), b.pop("dataset_name")
     if a != b:
         raise SystemExit(f"plans {src_pre.name} dan {dst_pre.name} berbeda (selain dataset_name); tidak bisa dipakai ulang")
@@ -54,6 +64,45 @@ def kind_of(case, files, src_cases):
             not all(os.path.samefile(a, b) for a, b in zip(files["images"], s["images"])):
         raise RuntimeError(f"{case}: gambar raw tidak samefile dengan dataset sumber; pakai nnUNetv2_preprocess penuh")
     return "gt" if os.path.samefile(files["label"], s["label"]) else "pseudo"
+
+
+def _file_sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _label_fingerprint(label_path, kind):
+    p = Path(label_path)
+    st = p.stat()
+    return {
+        "kind": kind,
+        "sha256": _file_sha256(p),
+        "size": int(st.st_size),
+        "mtime_ns": int(st.st_mtime_ns),
+        "path": str(p.resolve()),
+    }
+
+
+def _load_manifest(dst_pre):
+    p = Path(dst_pre) / _MANIFEST
+    if not p.is_file():
+        return {}
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+        return data.get("cases", {}) if isinstance(data, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def _save_manifest(dst_pre, src_name, cases_fp):
+    p = Path(dst_pre) / _MANIFEST
+    tmp = p.with_name(_MANIFEST + ".tmp")
+    payload = {"source": src_name, "cases": cases_fp}
+    tmp.write_text(json.dumps(payload, indent=1, sort_keys=True), encoding="utf-8")
+    os.replace(tmp, p)
 
 
 def same(a, b):
@@ -166,21 +215,102 @@ def _run(jobs, n_proc, src_pre, dst_pre, fn):
         return p.map(fn, jobs, chunksize=1)
 
 
+def _purge_case(dst_data_dir, gt_dir, case, file_ending, src_data_dir=None):
+    """Hapus cache preprocessed & gt_segmentation basi untuk satu kasus."""
+    for s in ("_seg.b2nd", ".pkl"):
+        Path(str(dst_data_dir / case) + s).unlink(missing_ok=True)
+    img_b2 = Path(str(dst_data_dir / case) + ".b2nd")
+    if img_b2.exists():
+        if src_data_dir is None or not os.path.samefile(Path(str(src_data_dir / case) + ".b2nd"), img_b2):
+            img_b2.unlink(missing_ok=True)
+    (gt_dir / f"{case}{file_ending}").unlink(missing_ok=True)
+
+
 def preprocess(src_name, dst_name, raw=None, pre=None, n_proc=2, log=print):
-    """Isi nnUNet_preprocessed/<dst_name>/<data_identifier>/ dan gt_segmentations/ dengan memakai ulang src_name."""
+    """Isi nnUNet_preprocessed/<dst_name>/<data_identifier>/ dan gt_segmentations/ dengan memakai ulang src_name.
+
+    Memeriksa checksum manifest dan samefile `gt_segmentations` SEBELUM `_run`: setiap kasus yang sumber labelnya
+    berubah (atau cache lama tanpa manifest) dibersihkan dan di-preprocess ulang.
+    """
     raw, pre = Path(raw or config.NNUNET_RAW), Path(pre or config.NNUNET_PREPROCESSED)
-    check_plans(pre / src_name, pre / dst_name)
-    _, cm, dj = _plans(pre / dst_name)
+    src_pre, dst_pre = pre / src_name, pre / dst_name
+    check_plans(src_pre, dst_pre)
+    _, cm, dj = _plans(dst_pre)
     src_cases, dst_cases = cases(raw / src_name), cases(raw / dst_name)
     jobs = [(c, f, kind_of(c, f, src_cases)) for c, f in sorted(dst_cases.items())]  # semua dicek sebelum menulis
-    (pre / dst_name / cm.data_identifier).mkdir(parents=True, exist_ok=True)
-    done = _run(jobs, n_proc, pre / src_name, pre / dst_name, _do_case)
-    gt_dir = pre / dst_name / "gt_segmentations"
+
+    src_data_dir = src_pre / cm.data_identifier
+    dst_data_dir = dst_pre / cm.data_identifier
+    gt_dir = dst_pre / "gt_segmentations"
+    dst_data_dir.mkdir(parents=True, exist_ok=True)
     gt_dir.mkdir(exist_ok=True)
+
+    ending = dj["file_ending"]
+    valid_cases = set(dst_cases.keys())
+
+    # 1. Bersihkan kasus yatim (tidak lagi ada di raw target, mis. seleksi berubah)
+    for p in list(dst_data_dir.iterdir()):
+        name = p.name
+        if name.endswith("_seg.b2nd"):
+            cid = name[:-9]
+        elif name.endswith(".b2nd"):
+            cid = name[:-5]
+        elif name.endswith(".pkl"):
+            cid = name[:-4]
+        else:
+            continue
+        if cid not in valid_cases and _TMP not in cid:
+            p.unlink(missing_ok=True)
+    for p in list(gt_dir.iterdir()):
+        if p.name.endswith(ending):
+            cid = p.name[:-len(ending)]
+            if cid not in valid_cases:
+                p.unlink(missing_ok=True)
+
+    # 2. Cek samefile gt_segmentations & manifest checksum SEBELUM _run (anti-cache basi)
+    old_manifest = _load_manifest(dst_pre)
+    new_manifest = {}
+    stale_count = 0
+    for c, f, kind in jobs:
+        fp = _label_fingerprint(f["label"], kind)
+        new_manifest[c] = fp
+        out_files = [Path(str(dst_data_dir / c) + s) for s in (".b2nd", "_seg.b2nd", ".pkl")]
+        any_pre = any(p.exists() for p in out_files)
+        all_pre = all(p.exists() for p in out_files)
+        gt_seg = gt_dir / f"{c}{ending}"
+
+        old_fp = old_manifest.get(c)
+        manifest_ok = (
+            isinstance(old_fp, dict)
+            and old_fp.get("kind") == kind
+            and old_fp.get("sha256") == fp["sha256"]
+            and old_fp.get("size") == fp["size"]
+        )
+        gt_samefile_ok = (not gt_seg.exists()) or os.path.samefile(f["label"], gt_seg)
+        img_samefile_ok = (not out_files[0].exists()) or os.path.samefile(
+            Path(str(src_data_dir / c) + ".b2nd"), out_files[0]
+        )
+        gt_seg_b2_ok = True
+        if kind == "gt" and all_pre:
+            gt_seg_b2_ok = all(
+                os.path.samefile(Path(str(src_data_dir / c) + s), Path(str(dst_data_dir / c) + s))
+                for s in (".b2nd", "_seg.b2nd", ".pkl")
+            )
+
+        if all_pre and manifest_ok and gt_samefile_ok and img_samefile_ok and gt_seg_b2_ok:
+            continue
+
+        if any_pre or gt_seg.exists():
+            stale_count += 1
+            _purge_case(dst_data_dir, gt_dir, c, ending, src_data_dir=src_data_dir)
+
+    done = _run(jobs, n_proc, src_pre, dst_pre, _do_case)
     for c, f in dst_cases.items():
-        _link(Path(f["label"]), gt_dir / f"{c}{dj['file_ending']}")
+        _link(Path(f["label"]), gt_dir / f"{c}{ending}")
+    _save_manifest(dst_pre, src_name, new_manifest)
     n = {k: sum(1 for _, s in done if s == k) for k in ("gt", "pseudo", "lewati")}
-    log(f"{dst_name}: {len(jobs)} kasus dari {src_name}: {n}")
+    extra = f" (cache basi dibersihkan: {stale_count})" if stale_count else ""
+    log(f"{dst_name}: {len(jobs)} kasus dari {src_name}: {n}{extra}")
     return n
 
 
@@ -260,7 +390,6 @@ def verify(src_name, old_name, raw=None, pre=None, n_proc=2, log=print):
 # ---------- uji mandiri: data sintetis, preprocess nnU-Net asli sebagai pembanding ----------
 
 def _demo():
-    import json
     import tempfile
     import SimpleITK as sitk
     from batchgenerators.utilities.file_and_folder_operations import load_pickle
@@ -330,6 +459,7 @@ def _demo():
                 DefaultPreprocessor(verbose=False).run_case_save(str(out / c), f["images"], f["label"], pm, cm, dj)
         n = preprocess(names["src"], names["new"], raw, pre, n_proc=2, log=lambda *_: None)  # jalur multiproses
         assert n == {"gt": 1, "pseudo": 2, "lewati": 0}, n
+        assert (pre / names["new"] / _MANIFEST).is_file()
         assert preprocess(names["src"], names["new"], raw, pre, n_proc=1, log=lambda *_: None)["lewati"] == 3  # lanjut
         d_new, d_old, d_src = (pre / names[k] / cm.data_identifier for k in ("new", "old", "src"))
         assert os.path.samefile(d_new / "c0_seg.b2nd", d_src / "c0_seg.b2nd")
@@ -342,6 +472,26 @@ def _demo():
         assert (_b2(d_new / "c1_seg.b2nd") == -1).any() and not np.array_equal(
             _b2(d_new / "c1_seg.b2nd"), _b2(d_src / "c1_seg.b2nd"))   # uji tidak sepele
         assert not list(d_new.glob(f"*{_TMP}*"))
+
+        # Uji anti-cache basi 1: pseudo-label c1 berubah (simulasi S-10 baru menggantikan S-10 lama)
+        old_c1_seg = _b2(d_new / "c1_seg.b2nd").copy()
+        new_c1_label = img_dir / "c1_ps_v2.nii.gz"
+        c1_arr = sitk.GetArrayFromImage(sitk.ReadImage(str(img_dir / "c1_ps.nii.gz")))
+        c1_arr_v2 = np.roll(c1_arr, 2, axis=1)
+        nii(c1_arr_v2, new_c1_label)
+        (raw / names["new"] / "labelsTr" / "c1.nii.gz").unlink()
+        os.link(new_c1_label, raw / names["new"] / "labelsTr" / "c1.nii.gz")
+        n_stale = preprocess(names["src"], names["new"], raw, pre, n_proc=1, log=lambda *_: None)
+        assert n_stale == {"gt": 0, "pseudo": 1, "lewati": 2}, n_stale
+        assert not np.array_equal(_b2(d_new / "c1_seg.b2nd"), old_c1_seg), "c1_seg.b2nd harus berubah setelah labelsTr berubah"
+        assert os.path.samefile(raw / names["new"] / "labelsTr" / "c1.nii.gz",
+                                pre / names["new"] / "gt_segmentations" / "c1.nii.gz")
+
+        # Uji anti-cache basi 2: manifest dihapus (cache lama tak terverifikasi tidak boleh diam-diam dilewati)
+        (pre / names["new"] / _MANIFEST).unlink()
+        n_noman = preprocess(names["src"], names["new"], raw, pre, n_proc=1, log=lambda *_: None)
+        assert n_noman == {"gt": 1, "pseudo": 2, "lewati": 0}, n_noman
+
         ok, rep = verify(names["src"], names["old"], raw, pre, n_proc=2, log=lambda *_: None)
         assert ok and rep["gt"]["lolos"] == 1 and rep["pseudo"]["lolos"] == 2, rep
         # pembanding yang sengaja salah harus gagal

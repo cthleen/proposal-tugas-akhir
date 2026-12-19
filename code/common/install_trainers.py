@@ -1,6 +1,6 @@
-"""Pasang trainer kustom (Mean Teacher, CPS) ke paket nnunetv2 supaya ditemukan lewat `-tr <nama kelas>`.
+"""Pasang semua trainer kustom (STPP, PLBalanced, Mean Teacher, BCP, AD-MT, CPS) ke paket nnunetv2 supaya ditemukan lewat `-tr <nama kelas>`.
 
-    python -m common.install_trainers          # salin 3 file ke nnunetv2/training/nnUNetTrainer/
+    python -m common.install_trainers          # salin 7 file ke nnunetv2/training/nnUNetTrainer/
 Dijalankan ulang setiap file trainer diubah (common.train menolak training bila salinan terpasang sudah usang).
 Tidak mengimpor torch/nnunetv2.
 """
@@ -9,9 +9,15 @@ import shutil
 from pathlib import Path
 
 CODE = Path(__file__).resolve().parents[1]
-FILES = [CODE / "common" / "nnUNetTrainerSSLBase.py",
-         CODE / "4_meanteacher" / "nnUNetTrainerMeanTeacher.py",
-         CODE / "5_cps" / "nnUNetTrainerCPS.py"]
+FILES = [
+    CODE / "common" / "nnUNetTrainerSSLBase.py",
+    CODE / "common" / "nnUNetTrainer_500epochs_STPP.py",
+    CODE / "common" / "nnUNetTrainer_500epochs_PLBalanced.py",
+    CODE / "4_meanteacher" / "nnUNetTrainerMeanTeacher.py",
+    CODE / "4_bcp" / "nnUNetTrainerBCP.py",
+    CODE / "5_admt" / "nnUNetTrainerADMT.py",
+    CODE / "5_cps" / "nnUNetTrainerCPS.py",
+]
 
 
 def _target():
