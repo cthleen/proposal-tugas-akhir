@@ -1,116 +1,98 @@
 # Ringkasan TA (versi mudah dibaca)
 
-Terakhir diperbarui: 29 November 2026.
-Detail lengkap dan sumber: `knowledge.md`. Kemajuan: `progress.md`. Paper: `paper/README.md`.
+Terakhir diperbarui: 20 Desember 2026.
+Detail lengkap, audit angka, dan sumber: `knowledge.md`. Kemajuan harian: `progress.md`. Peta bacaan: `paper/README.md`. Acuan rancangan final: `../rancangan_skenario_baru.md`.
 
 ---
 
 ## 1. TA ini tentang apa?
 
-Menggambar batas ginjal, tumor, dan kista di CT 3D itu mahal dan lama, karena harus dikerjakan slice demi slice oleh tenaga ahli. Pertanyaannya:
+Menggambar batas ginjal, tumor, dan kista pada CT 3D membutuhkan waktu lama dan keahlian klinis karena harus dilakukan irisan demi irisan. Penelitian ini menguji seberapa jauh metode pembelajaran semi-supervised (*offline* maupun *online*) pada kerangka tulang punggung tunggal **nnU-Net v2.8.1 (`3d_fullres`, *region-based*)** dapat membantu ketika hanya **10% data latih** yang berlabel:
 
-> Kalau hanya sebagian kecil CT (25%) yang punya label, seberapa banyak CT **tanpa label** bisa membantu model, dan seberapa dekat hasilnya dengan model yang dilatih dengan **semua** label?
+> Dengan hanya **34 CT berlabel (10%)** dan **308 CT tanpa label**, apakah seleksi pseudo-label berbasis stabilitas *checkpoint* (**`S-PLstab`**) menghasilkan performa segmentasi tumor yang lebih baik dibandingkan seleksi acak berjumlah sama (**`S-PLrand`**), serta bagaimana perbandingan metode *offline* dan *online* (`S-PL`, `S-PLstab`, `S-BCP`, `S-AD-MT`, `S-CPS`) terhadap baseline **`S-10`** dan batas atas **`S-100`**?
 
-Cara mengujinya: pakai dataset publik KiTS23 (489 CT, labelnya lengkap). Label 75% CT sengaja "disembunyikan", lalu beberapa cara memakai CT tanpa label dibandingkan. Karena label aslinya sebenarnya ada, hasil tiap cara bisa dinilai dengan adil.
+Seluruh efek di atas merupakan **hipotesis yang akan diuji secara empiris** pada 74 CT uji internal yang tetap dikunci hingga seluruh model selesai dilatih.
 
-## 2. Data
+---
 
-| Hal | Nilai |
+## 2. Data, Pembagian, dan Audit Normalisasi
+
+| Hal | Nilai (terverifikasi lokal) |
 |---|---|
-| Dataset | KiTS23, 489 CT. Semua punya tumor, 248 punya kista (dicek di data lokal) |
-| Pembagian | 342 latih / 73 validasi / 74 uji, per pasien |
-| Label terbatas | 86 CT berlabel (25% dari data latih), 256 CT dianggap tanpa label |
-| Data uji | Tidak disentuh sampai semua pengaturan terkunci |
+| Dataset | KiTS23 publik: **489 CT**; seluruhnya bertumor (489/489), **248 CT** berkista (`dataset/case_stats.csv`, 2026-11-29). Eksperimen hanya memakai KiTS23 (RCC-AID telah dikeluarkan dari proposal). |
+| Pembagian utama | **342 latih / 73 validasi / 74 uji internal** per pasien (`splits/split.json`). **74 CT uji dikunci** hingga evaluasi akhir. |
+| Lengan utama (10% label) | **34 CT berlabel + 308 CT tanpa label**, diulang pada **3 subset beririsan** (*seed* `42`, `8760`, `432`; diambil terstratifikasi dari 86 CT studi pendahuluan 25%; irisan 32,35%–41,18%, 70 CT unik, 4 CT muncul di ketiga subset). |
+| Tulang punggung tunggal | `nnU-Net v2.8.1`, `3d_fullres`, 3 region hierarkis ($T \subseteq M \subseteq KM$), *patch* $128^3$, *plans* bersama `Dataset502`, evaluasi `checkpoint_final` + TTA. |
+| Audit normalisasi HU | Terverifikasi di Colab L4 (`audit_norm_stats.json`, 2026-12-20): *plans* `Dataset502` memiliki `mean = 104,71`, `std = 75,45`, `p0,5 = −58,00`, `p99,5 = 316,00` HU. Selisih terhadap 34 CT berlabel per *seed* sangat kecil (`|Δmean| ≤ 3,62` HU: seed `42` `Δmean −0,02 / Δstd +5,22`; seed `8760` `Δmean +3,62 / Δstd +3,00`; seed `432` `Δmean −2,21 / Δstd +8,09` HU). |
 
-## 3. Skenario yang dibandingkan
+---
 
-| Folder | Apa yang dilakukan | Untuk menjawab apa |
-|---|---|---|
-| `2_25persen` (S1) | Latih dengan 86 CT berlabel saja | Batas bawah: hasil tanpa bantuan CT tanpa label |
-| `1a_100persen_1000ep`, `1b_100persen_500ep` (S4) | Latih dengan semua 342 CT berlabel, 1000 dan 500 epoch | Batas atas: hasil bila semua label ada; apakah 500 epoch cukup |
-| `3a_pseudolabel_semua` (S2) | S1 menebak label 256 CT lain (pseudo-label); latih ulang dengan 86 label asli + 256 tebakan | Apakah tebakan model sendiri membantu? |
-| `3b_pseudolabel_yakin` (S2+) | Sama seperti S2, tetapi hanya 128 CT yang tebakannya paling meyakinkan (50%) | Apakah memilih tebakan yang yakin lebih baik? |
-| `4_meanteacher` (S3) | Dua model: murid dan guru | Apakah cara "online" lebih baik dari pseudo-label? |
-| `5_cps` | Dua model saling mengajari | Sama seperti di atas |
+## 3. Skenario Inti (8 Skenario — 500 Epoch) + 1 Referensi Sensitivitas (1000 Epoch)
 
-Catatan: di rencana 26 November, Mean Teacher dan CPS masih opsional; di teks terbaru kamu keduanya masuk sebagai skenario. Ini perlu diputuskan.
+| No | Kode | Keluarga | Cara Kerja Singkat | Subset |
+|---|---|---|---|---|
+| 0 | **`S-100 (1000ep)`** | Referensi sensitivitas | 342 CT berlabel, 1000 epoch (default nnU-Net; referensi sensitivitas, bukan gerbang keputusan 500 epoch). | Semua (1×) |
+| 1 | **`S-100`** | Batas atas *supervised* | 342 CT berlabel, 500 epoch. | Semua (1×) |
+| 2 | **`S-10`** | Baseline 10% & *teacher* | 34 CT berlabel, 500 epoch; menyimpan 3 *checkpoint* (`167`, `333`, `500`) untuk seluruh metode turunan per *seed*. | `42`, `8760`, `432` |
+| 3 | **`S-PL`** | *Offline Self-Training* | 34 GT + seluruh **308 pseudo-label** ($M_{i3}$ dari `S-10` baru), rasio *sampling* seimbang GT:Pseudo = 1:1 (`PLBalanced`). | `42`, `8760`, `432` |
+| 4 | **`S-PLstab`** | *Offline Selective* (adaptasi ST++ Tahap 1) | Memilih **top 50% (154 CT)** dengan skor stabilitas 3 region tertinggi antar 3 *checkpoint* `S-10` (`167`/`333`/`500`), tanpa Tahap 2 *relabeling* & tanpa Cutout SDA; dilatih dengan `PLBalanced` 1:1. | `42`, `8760`, `432` |
+| 5 | **`S-PLrand`** | Kontrol acak 50% | 34 GT + **154 pseudo-label acak** ($M_{i3}$ dari `S-10` baru), `PLBalanced` 1:1. Wajib 3 *seed* untuk memisahkan efek seleksi stabilitas dari efek pengurangan jumlah data. | `42`, `8760`, `432` |
+| 6 | **`S-BCP`** | *Online Teacher–Student* (*Copy-Paste*) | Pretraining wajib dari `S-10` *seed* sama (1000 epoch optimasi efektif); 1 *student* + 1 *EMA teacher* ($\alpha = 0{,}99$); *copy-paste* 3D dua arah kotak acak ($\beta = 2/3 \Rightarrow 85^3$), `tr_tf` seragam di kedua cabang (mencegah *intensity seam shortcut*), tanpa LCC, proyeksi hierarki *bottom-up*. | `42`, `8760`, `432` |
+| 7 | **`S-AD-MT`** | *Online Multi-Teacher* | Dari bobot acak; 1 *student* + 2 *EMA teacher* ($\alpha = 0{,}99$); *Random Periodic Alternate* (RPA, $T_{\max}=125$ iter: augmentasi intensitas $A_1$ vs 3D CutMix $A_2$) + *Conflict & Confidence-based Merging* (CCM, $\tau_c = 0{,}75$, $\lambda_u = 2{,}0$), `weak_tf` pada cabang *unlabeled*, proyeksi *bottom-up* + `conf_mask` konservatif (`conf & ~changed`). | `42`, `8760`, `432` |
+| 8 | **`S-CPS`** | *Online Cross-Supervision* | Dari bobot acak; 2 jaringan A & B (inisialisasi berbeda) menerima input `tr_tf` identik **tanpa derau tambahan**; saling menyupervisi dengan *loss* `Dice + BCE` ($L_{\text{cps}} = L_{\text{cps}}^l + L_{\text{cps}}^u$) + proyeksi *bottom-up*, ramp **linear** $\lambda: 0 \to 0{,}5$ (epoch 0–200), evaluasi jaringan A. | `42`, `8760`, `432` |
 
-### Alur pseudo-label
+### Aturan Kontrol Kesetaraan Antar-Skenario
+- **Oversampling *foreground* seragam (50% = 1 dari 2 *patch* bawaan nnU-Net):** berlaku sama di semua skenario. Pada trainer *online* (2 *patch* berlabel + 2 *patch* tanpa label per iterasi), lokasi *crop* tanpa label dipandu oleh `class_locations` dari $M_{i3}$, sedangkan label pseudo *unlabeled* dibuang total di `_PairedLoader` sebelum masuk ke trainer.
+- **Proyeksi hierarki *bottom-up* ($T \subseteq M \subseteq KM$):** diterapkan setelah ambang keras `> 0,5` pada seluruh trainer *online* agar pseudo-label konsisten dengan struktur anatomi KiTS23.
+- **Eksposur GT seimbang (*offline*):** `nnUNetTrainer_500epochs_PLBalanced` menyetarakan eksposur GT pada `S-PL`, `S-PLstab`, dan `S-PLrand` menjadi **1,00 *patch* GT/iterasi** (125.000 *patch* GT/run).
 
-![Alur pseudo-label](../2410/new/diagram_pseudolabel_s1_s2_s2plus.png)
+---
 
-(Diagram ini masih menggambar jalur S2-acak di kanan; jalur itu sudah dikeluarkan dari rencana.)
+## 4. Cara Menilai Hasil & Protokol Statistik (Dikunci Sebelum 74 CT Uji Dibuka)
 
-**Cara memilih CT yang "yakin" (S2+).** Model S1 tidak hanya menebak "ini ginjal/tumor", tetapi juga memberi tingkat keyakinan (probabilitas) di tiap voxel. Voxel dengan probabilitas di tengah (antara 0,1 dan 0,9) berarti model ragu. Untuk tiap CT dihitung seberapa besar bagian lesi yang diprediksi dengan ragu. CT dengan bagian ragu paling kecil dianggap paling bisa dipercaya, dan 50% teratas dipakai. Bila S1 sama sekali tidak menemukan tumor di sebuah CT, CT itu dianggap paling tidak bisa dipercaya, karena setiap CT di KiTS23 pasti punya tumor.
+1. **Endpoint Primer (1 hipotesis utama):** $\Delta\text{Dice tumor}(\text{S-PLstab} - \text{S-PLrand})$ rata-rata lintas 3 subset per pasien pada 74 CT uji, dinilai dengan *paired patient-level bootstrap* **10.000×** (interval kepercayaan persentil 95% dua sisi) beserta rentang tiap subset.
+2. **Endpoint Sekunder Utama (5 perbandingan, koreksi Holm $\alpha = 0{,}05$ via uji permutasi berpasangan dua sisi):** $\Delta\text{Dice tumor}$ masing-masing untuk `S-PL`, `S-PLstab`, `S-BCP`, `S-AD-MT`, dan `S-CPS` terhadap `S-10` (jika kontinjensi GPU memindahkan `S-AD-MT` ke eksploratif 1 *seed*, famili Holm menjadi $m = 4$).
+3. **Metrik Pendukung:** Dice massa & ginjal+massa (prediksi tumor kosong saat GT ada → Dice = 0), **NSD** toleransi resmi KiTS23 (**ginjal+massa = 1,0331 mm, massa = 1,1329 mm, tumor = 1,1498 mm**), galat absolut volume tumor (mL), dan *gap closed*.
+4. **Analisis Eksploratif:** metrik kista terpisah (Dice pada CT berkista + *false-positive rate* pada CT tanpa kista), stratifikasi diameter bola ekuivalen ($d \le 4$, $4\text{–}7$, $>7\text{ cm}$), korelasi & *partial Spearman* skor stabilitas $s_i$ vs Dice (diagnostik pra-training hanya di 73 CT val; analisis GT 308 CT retrospektif), serta proporsi mask tumor kosong pada CT terpilih vs terbuang.
 
-Sebelum eksperimen, skor ini dicek di data validasi: apakah CT yang diprediksi "ragu" memang punya Dice lebih rendah? Kalau tidak, skornya tidak berguna, dan itu pun tetap dilaporkan.
+---
 
-### Mean Teacher dan CPS dengan kata sederhana
+## 5. Status Sekarang (per 20 Desember 2026)
 
-![Mean Teacher](../2410/new/diagram_mt_simple.png)
+- **Sudah selesai:**
+  - Rancangan metodologi final terkunci (`../rancangan_skenario_baru.md`) setelah 2 putaran review.
+  - Implementasi kode seluruh metode baru (`PLstab`, `PLBalanced`, `S-BCP`, `S-AD-MT`, `S-CPS`, `audit_norm_stats.py`) pada branch `new` commit `27fd94b`, **lulus 100% uji modul + `smoke_test.py` CPU**.
+  - **Audit normalisasi HU nyata** (`audit_norm_stats.json`) selesai di Colab L4.
+  - Draf **Proposal v3** (`../proposal_v3_20261219/Proposal_TA_Cathleen_Gracia_v3_20261219.docx`, 40 hlm.) dan **daftar perbaikan v4** (`../proposal_v4_review/daftar_perbaikan_proposal_v4.md`, 15 temuan) telah disusun.
+  - Arsip PDF `Zhao2024_AD-MT.pdf` (`arXiv:2311.17325v2`, ECCV 2024) tersimpan dan terverifikasi di `paper/4_meanteacher_cps/`.
+- **Sedang berjalan:**
+  - Training **`2_10persen`** (*teacher* `S-10` baru dengan 3 *checkpoint* `167`/`333`/`500`) di **Colab Pro L4** dengan pelacakan W&B `jeremymattathiasmboe-ai-research/kits23-new`.
+- **Belum dikerjakan:**
+  - Penyelesaian 3 *seed* `S-10` baru, inferensi 3 *checkpoint* ST++, benchmark GPU 5–10 epoch (`S-BCP`, `S-AD-MT`, `S-CPS`), serta antrian penuh eksperimen inti.
+  - Penerapan 15 temuan perbaikan Proposal v4 dan pengisian placeholder kopembimbing/penguji.
+  - Evaluasi akhir pada **74 CT uji internal** (tetap dikunci sampai seluruh model final selesai).
 
-**Mean Teacher.** Ada **murid** dan **guru** (guru = rata-rata bergerak dari murid: 99% guru lama + 1% murid baru). Tiap langkah, murid belajar dari 2 patch berlabel (dibandingkan dengan label asli) dan dari 2 patch tanpa label (prediksinya harus mirip dengan prediksi guru). Jadi murid dilatih agar hasilnya **benar** dan **stabil**.
+---
 
-![CPS](../2410/new/diagram_cps_simple.png)
+## 6. Kamus Kecil
 
-**CPS.** Dua model dengan bobot awal berbeda. Pada patch tanpa label, tebakan model A dipakai sebagai "kunci jawaban" untuk model B, dan sebaliknya. Pengaruh tebakan lawan dinaikkan pelan-pelan dari 0 (nilai akhir 0,5 menurut catatanmu; belum dicek ke paper aslinya).
+- **Pseudo-label:** label segmentasi hasil prediksi model (*teacher*), bukan anotasi manual radiolog.
+- **Semi-supervised (SSL):** pelatihan yang menggabungkan sedikit CT berlabel (34 CT) dan banyak CT tanpa label (308 CT).
+- **nnU-Net:** kerangka segmentasi medis 3D terstandar yang mengonfigurasi arsitektur dan pra-pemrosesan secara otomatis; tulang punggung tunggal TA ini.
+- **Proyeksi hierarki *bottom-up*:** aturan pasca-ambang yang menjamin setiap voxel tumor juga termasuk massa, dan setiap massa termasuk ginjal+massa ($T \subseteq M \subseteq KM$).
+- **`PLBalanced` (1:1):** skema *sampling* pada metode *offline* agar rata-rata 50% *patch* berasal dari 34 CT label asli dan 50% dari CT pseudo-label tanpa duplikasi file.
+- **Bootstrap berpasangan:** pengulangan pengambilan sampel acak pasien uji (10.000×) untuk membentuk interval kepercayaan 95% dari selisih performa antar-metode.
+- **Gap closed:** persentase selisih performa antara batas bawah (`S-10`) dan batas atas (`S-100`) yang berhasil ditutup oleh suatu metode SSL.
 
-## 4. Cara menilai hasil
+---
 
-- **Dice** dan **Surface Dice (NSD)**: seberapa mirip hasil model dengan label asli (tumpang tindih dan ketepatan batas), untuk tiga kelompok: ginjal + massa, massa (tumor + kista), dan tumor.
-- **Galat volume tumor** (mL): selisih volume tumor hasil model dengan volume sebenarnya.
-- **Dice kista** dan jumlah kista palsu: dilaporkan terpisah, karena kista sulit dan nilainya bervariasi antar penelitian.
-- **Gap closed** = (hasil skenario − S1) / (S4 − S1). Contoh fiktif: S1 = 70, S4 = 80, S2 = 76, maka S2 menutup 60% selisih antara batas bawah dan batas atas.
-- Ketidakpastian dihitung dengan bootstrap per pasien (interval kepercayaan 95%).
-
-## 5. Kapan dianggap berhasil? (usulan, perlu disepakati dengan pembimbing)
-
-- Gap closed minimal 50% pada massa atau tumor, **atau**
-- Dice tumor S2 minimal 95% dari S4 dengan galat volume yang sebanding.
-- Kalau hasilnya negatif (S2 tidak lebih baik dari S1), tetap dilaporkan sebagai temuan, disertai analisis kualitas pseudo-label.
-
-## 6. Waktu dan komputasi (perkiraan, belum diukur)
-
-- 1 kali training nnU-Net 500 epoch di A6000: sekitar 6–8,5 jam. Angka sebenarnya diukur di minggu pertama.
-- Paket disarankan (S1, S2, S2+, S4 dengan 500 epoch; ditambah satu run 100% label 1000 epoch): kira-kira 25–35 jam training untuk empat run 500 epoch ditambah 13–17 jam untuk run 1000 epoch.
-- Mean Teacher dan CPS menambah beberapa jam per percobaan dan sekitar 1–2 minggu menulis kode.
-- Jadwal 10 minggu: data dan pilot (1–2), skenario inti (2–4), opsional (5–6), evaluasi (7–8), penulisan (9–10).
-
-## 7. Status sekarang
-
-- Sudah: rencana, dokumen teknis, diagram; data KiTS23 ada di komputer; kerangka folder `paper/`, `code/`, `results/`.
-- Sudah juga: folder `dataset/`, split dan 86 CT berlabel (`splits/`), kode dan trainer (lulus smoke test di PC).
-- Belum: persetujuan pembimbing (terakhir tercatat "menunggu"), dataset nnU-Net di server, benchmark GPU, semua percobaan.
-- Naskah .docx ditunda.
-
-## 8. Yang masih perlu diputuskan
-
-1. Apakah pembimbing sudah setuju dengan arah ini?
-2. Paket mana: minimal, disarankan, atau lengkap?
-3. Mean Teacher dan CPS: skenario utama atau opsional?
-4. Judul akhir, dan peran data RSUA (hanya uji eksternal awal, perlu izin etik).
-
-Sudah diputuskan (2026-11-29): percobaan memakai KiTS23 saja. RCC-AID tidak ikut dilatih; kalau waktu cukup, dipakai sebagai **uji eksternal opsional**, yaitu model yang sudah jadi dicoba di data rumah sakit lain untuk melihat apakah hasilnya tetap bagus.
-5. Tenggat TA.
-
-## 9. Kamus kecil
-
-- **Pseudo-label**: label tebakan model, bukan dari manusia.
-- **Semi-supervised**: melatih dengan sedikit data berlabel dan banyak data tanpa label.
-- **nnU-Net**: kerangka segmentasi yang mengatur sendiri pengaturan latihnya; model utama di sini.
-- **KiTS23**: dataset publik CT ginjal dengan label ginjal, tumor, dan kista.
-- **Patch**: potongan kecil CT 3D yang dipakai saat training.
-- **Epoch**: pada nnU-Net, satu blok 250 langkah update (bukan satu putaran seluruh data).
-- **Bootstrap**: mengulang pengambilan sampel acak pasien uji untuk menghitung seberapa pasti hasilnya.
-- **Gap closed**: berapa persen selisih S1 ke S4 yang berhasil ditutup.
-
-## 10. Isi folder `1NEW`
+## 7. Isi Folder `proposal-tugas-akhir`
 
 | Path | Isi |
 |---|---|
-| `knowledge.md`, `progress.md` | memori Claude dan daftar tugas |
-| `paper/` | PDF paper dan `README.md` (paper ini untuk bagian apa) |
-| `dataset/` | KiTS23 + RCC-AID dalam satu folder (`image/`, `segmentation/`) |
-| `code/` | satu folder per skenario dan `common/`; `code/README.md` menjelaskan urutan kerja |
-| `results/` | `results/<skenario>/<tanggal-jam>/` dengan isi file yang sama; lihat `results/README.md` |
-| `../2410/new/` | dokumen dan diagram rencana (sumber) |
+| `knowledge.md`, `progress.md`, `summary.md` | Pusat pengetahuan teknis, log kemajuan harian, dan ringkasan mudah dibaca |
+| `paper/` | 34 file PDF (33 judul unik) per topik + `paper/README.md` |
+| `dataset/` | Dataset CT & label terstandar (`image/`, `segmentation/`, `manifest.csv`, `case_stats.csv`) |
+| `code/` | Kode implementasi branch `new` (commit `27fd94b`) per skenario & `common/` |
+| `splits/` | `split.json` (342/73/74) dan subset berlabel (`labeled_10*.json`, `labeled_25.json`) |
+| `results/` | Folder artefak hasil run per skenario (`results/README.md`) |

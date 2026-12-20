@@ -1,71 +1,62 @@
 # progress.md — kemajuan TA
 
-Terakhir diperbarui: 2026-12-12.
+Terakhir diperbarui: 2026-12-20.
 Legenda: `[x]` selesai dan ada buktinya · `[ ]` belum · `[?]` belum diketahui, perlu konfirmasi Cathleen.
 Rencana dan sumber: `knowledge.md`. Versi sederhana: `summary.md`.
 
-## Posisi sekarang
+## Posisi sekarang (per 2026-12-20)
 
-Rencana (semi-supervised pada KiTS23) sudah tertulis dalam dokumen dan diagram (21–27 Nov). Kerangka proyek `1NEW` (`paper/`, `code/`, `results/`) sudah dibuat. Belum ada eksperimen. Persetujuan pembimbing belum tercatat. Naskah .docx ditunda.
+- **Metodologi final terkunci** (`../rancangan_skenario_baru.md`, 2026-12-19): lengan 10% label (34 CT berlabel + 308 tanpa label, 3 subset beririsan *seed* `42`, `8760`, `432`), **8 skenario inti** (500 epoch: `S-100`, `S-10`, `S-PL`, `S-PLstab`, `S-PLrand`, `S-BCP`, `S-AD-MT`, `S-CPS`) + referensi sensitivitas `S-100 (1000ep)`.
+- **Kode branch `new` (commit `27fd94b`)** lulus **100% uji modul + `smoke_test.py` CPU** (2026-12-20).
+- **Audit normalisasi HU nyata (`audit_norm_stats.json`)** selesai di Colab L4 (`Dataset502`: mean 104,71, std 75,45, p0,5 −58,00, p99,5 316,00 HU; `|Δmean| ≤ 3,62 HU` pada 3 *seed*).
+- **Training `2_10persen`** (*teacher* `S-10` baru dengan 3 *checkpoint* `167`/`333`/`500`) **sedang berjalan di Colab Pro L4** dengan W&B `jeremymattathiasmboe-ai-research/kits23-new`.
+- **Proposal v3** (`../proposal_v3_20261219/Proposal_TA_Cathleen_Gracia_v3_20261219.docx`, 40 hlm.) dan **daftar perbaikan v4** (`../proposal_v4_review/daftar_perbaikan_proposal_v4.md`, 15 temuan) telah dibuat.
+- **Arsip `paper/`** lengkap termasuk `4_meanteacher_cps/Zhao2024_AD-MT.pdf` (`arXiv:2311.17325v2`, ECCV 2024). **74 CT uji internal tetap dikunci.**
 
 ## Checklist
 
 ### A. Keputusan dan persetujuan
 
-- [x] Rencana skenario, detail teknis, metode seleksi pseudo-label, diagram (`../2410/new/`, 21–27 Nov)
-- [x] Skenario terbaru dari Cathleen dipetakan ke kode S1–S4 dan ke folder `code/` dan `results/` (`knowledge.md` §3.4)
-- [?] Pembimbing menyetujui arah baru? Status terakhir tercatat: "menunggu persetujuan" (21 Nov)
-- [ ] Pilih paket: minimal / disarankan / lengkap
-- [x] S2-acak dikeluarkan; hanya S2 (3a) dan S2+ (3b) (keputusan Cathleen, 2026-11-29)
-- [ ] Putuskan peran Mean Teacher dan CPS (utama atau opsional)
-- [x] RCC-AID: tidak ikut training/split; eksperimen KiTS23 saja; RCC-AID = uji eksternal opsional (keputusan Cathleen, 2026-11-29; `knowledge.md` §3.9b)
-- [ ] Sepakati kriteria berhasil dengan pembimbing (usulan: gap closed ≥ 50% atau Dice tumor ≥ 95% dari S4)
-- [ ] Tetapkan judul akhir
-- [ ] Setujui penamaan folder skenario dan ID dataset nnU-Net 501–506 (usulan di `code/common/config.py`)
-- [?] Status data RSUA (izin etik, ada mask atau hanya CT)
+- [x] Rancangan metodologi final terkunci setelah 2 putaran review Claude Opus 5.5 & Codex Astra 6.3 (`../rancangan_skenario_baru.md`, 2026-12-19)
+- [x] 8 skenario inti + `S-100 (1000ep)` referensi sensitivitas ditetapkan (`S-PLu` diganti `S-PLstab` adaptasi ST++ Tahap 1; `S-PLrand` wajib 3 *seed*; `PLBalanced` 1:1; metode *online* = `S-BCP`, `S-AD-MT`, `S-CPS`)
+- [x] RCC-AID dikeluarkan dari proposal (sejak v2, 2026-12-15); eksperimen inti KiTS23 saja
+- [x] Hierarki *endpoint* evaluasi dikunci sebelum membuka 74 CT uji (1 primer `S-PLstab − S-PLrand` + 5 sekunder utama Holm $\alpha=0{,}05$ vs `S-10`)
+- [?] Persetujuan final pembimbing atas Proposal v3/v4, judul akhir, & daftar kopembimbing/penguji
+- [?] Status data RSUA (opsional non-inti; izin etik)
 - [?] Tenggat TA
 
-### B. Kerangka proyek
+### B. Kerangka proyek & kode (branch `new`)
 
-- [x] `paper/`: PDF per kelompok topik + `README.md` peta bacaan
-- [x] `code/common/`: `config.py`, `data.py`, `train.py`, `infer.py`, `runlog.py`; uji mandiri lulus (`python -m common.<modul>`, 2026-11-29). Smoke test ujung-ke-ujung (`python -m common.smoke_test`, data sintetis, nnU-Net 2.8.1 sungguhan, CPU) **lulus 2026-11-29**: dataset → split → plan/preprocess → latih 2_25persen, 1b, 3a, Mean Teacher, CPS → inferensi val/unlabeled. Belum diuji: jalur GPU dan data asli
-- [x] Notebook siap: `0_setup/01`, `0_setup/02`, `1_100persen/01_latih` (1000 dan 500 epoch), `2_25persen/01_latih` (500 epoch), `6_evaluasi/01_inferensi`
-- [x] `results/`: format run seragam dan folder skenario (`results/README.md`)
-- [x] `dataset/`: KiTS23 + RCC-AID jadi satu (RCC-AID direorientasi ke IPL); lihat `dataset/README.md` dan status build di bawah
-- [x] Trainer Mean Teacher (`4_meanteacher/nnUNetTrainerMeanTeacher.py`) dan CPS (`5_cps/nnUNetTrainerCPS.py`) + dasar `common/nnUNetTrainerSSLBase.py`; lulus smoke test
-- [ ] Notebook yang belum: `3_pseudolabel` (01–05), `6_evaluasi/02–03`
-- [x] PC training (RTX 5090) siap: venv `~/venvs/kits` (Python 3.12, torch 2.11.0+cu128, nnunetv2 2.8.1), variabel lingkungan di `~/nnunet/env.sh`, smoke test GPU lulus (2026-12-10)
+- [x] `paper/`: 34 file PDF (33 judul unik, termasuk `4_meanteacher_cps/Zhao2024_AD-MT.pdf` disalin & diverifikasi 2026-12-20) + `README.md` peta bacaan
+- [x] `code/` branch `new` commit `27fd94b`: implementasi penuh `PLstab`, `PLBalanced`, `S-BCP`, `S-AD-MT`, `S-CPS`, proyeksi hierarki *bottom-up*, `audit_norm_stats.py`, dan proteksi `_PairedLoader` + anti-cache basi; **lulus 100% uji modul + `smoke_test.py` CPU (2026-12-20)**
+- [x] `results/`: format run seragam (`results/README.md`)
+- [x] `dataset/`: KiTS23 + RCC-AID (`case_stats.csv` terverifikasi 2026-11-29)
+- [x] Lingkungan training siap: PC RTX 5090 (venv `~/venvs/kits`, torch `2.11.0+cu128`, `nnunetv2 2.8.1`, smoke test GPU lulus 2026-12-10) + Colab Pro L4 (W&B `jeremymattathiasmboe-ai-research/kits23-new`)
+- [ ] Smoke test GPU 1× + benchmark 5–10 epoch pada $128^3$ untuk `S-BCP`, `S-AD-MT`, `S-CPS`
 
-### C. Minggu 1: data dan pilot
+### C. Data, split, & audit normalisasi
 
-- [x] KiTS23 lengkap di PC: 489 CT (39,2 GB) dan 489 file label
-- [x] Cek data lokal: 489 CT semua punya tumor, 248 punya kista (189 dengan ≥1 mL)
-- [x] `dataset/` terisi (631 CT: 489 KiTS23 + 142 RCC-AID, semua IPL) dan `case_stats.csv` (2026-11-29). KiTS23: 489 punya tumor, 248 berkista; RCC-AID: 142 bertumor, 41 berkista
-- [x] `splits/split.json` (342/73/74, tanpa tumpang tindih) dan `splits/labeled_25.json` (86 berlabel, 256 tanpa). Persentase CT berkista: train 52,9%, val 41,1%, test 50,0%, berlabel 52,3%
-- [x] Dataset nnU-Net 502 (159) dan 501 (415) + plan/preprocess + `splits_final.json` (2026-12-10; plans sama: patch 128³, batch 2) · [ ] 506
-- [x] Benchmark RTX 5090 (`nnUNetTrainerBenchmark_5epochs`, 502): median 19,1 detik/epoch → 500 epoch ≈ 2,7 jam, 1000 epoch ≈ 5,3 jam (2026-12-10)
-- [ ] Pilot S1: 500 vs 1000 epoch
-- [ ] Pastikan kode evaluasi resmi KiTS23 berjalan
+- [x] KiTS23 lengkap di PC: 489 CT (39,2 GB) dan 489 file label; semua bertumor, 248 berkista (189 dengan ≥1 mL)
+- [x] `splits/split.json` (342/73/74, tanpa tumpang tindih), `splits/labeled_25.json` (86/256), serta 3 subset lengan 10%: `labeled_10.json` (seed 42), `labeled_10_s8760.json`, `labeled_10_s432.json`
+- [x] Dataset nnU-Net 502 dan 501 + plan/preprocess + `splits_final.json` (plans sama: patch 128³, batch 2)
+- [x] Benchmark RTX 5090 (`nnUNetTrainerBenchmark_5epochs`, 502): median 19,1 detik/epoch (2026-12-10)
+- [x] **Audit normalisasi HU nyata (`audit_norm_stats.json`)** selesai di Colab L4 (2026-12-20): `Dataset502` mean 104,71 / std 75,45 / p0,5 −58,00 / p99,5 316,00 HU; seed 42 `Δmean −0,02 / Δstd +5,22`; seed 8760 `Δmean +3,62 / Δstd +3,00`; seed 432 `Δmean −2,21 / Δstd +8,09` HU
 
-### D. Minggu 2–4: skenario inti
+### D. Eksperimen inti (rancangan final 8 skenario + `S-100 1000ep`)
 
-- [x] `2_25persen` (S1, 500 epoch) · [x] `1b_100persen_500ep` · [ ] `1a_100persen_1000ep` (S4) — hasil di `results/README.md`
-- [x] Prediksi pseudo-label 256 CT (25%) dan 308 CT (10%); skor u; cek Spearman di val (ρ = −0,78 / −0,84)
-- [x] `3a_pseudolabel_semua` (S2) · [x] `3b_pseudolabel_yakin` (S2+) · [x] lengan 10%: `2_10persen`, `3a_pseudolabel_semua_10`, `3b_pseudolabel_yakin_10` — hasil di `results/README.md`
+- [x] Studi awal (baseline arsip): `1b_100persen_500ep` (3,79 jam, val Dice 0,9606 / 0,8137 / 0,7675), `2_25persen`, serta uji awal 10% lama (`results/README.md`)
+- [ ] **`S-10` baru** (`2_10persen`, 3 *checkpoint* `167`/`333`/`500`) di 3 *seed* (`42`, `8760`, `432`) — **`2_10persen` sedang berjalan di Colab Pro L4 (W&B `jeremymattathiasmboe-ai-research/kits23-new`)**
+- [ ] **`S-100 (1000ep)`** (referensi sensitivitas default nnU-Net)
+- [ ] Inferensi 3 *checkpoint* pada 308 CT tanpa label (`--disable_tta`, tanpa `.npz`) + hitung skor stabilitas `s_i` (`S-PLstab`) + verifikasi korelasi pada 73 CT val
+- [ ] *Offline* (`PLBalanced` 1:1, 3 *seed*): `S-PL`, `S-PLstab`, `S-PLrand`
+- [ ] *Online* (3 *seed*, setelah benchmark GPU 5–10 ep): `S-BCP`, `S-AD-MT`, `S-CPS`
 
-### E. Minggu 5–6: opsional
+### E. Evaluasi akhir & naskah proposal/TA
 
-- [ ] `4_meanteacher` (trainer kustom; batas minggu 6)
-- [ ] `5_cps` (trainer kustom)
-
-### F. Minggu 7–10
-
-- [ ] Evaluasi semua skenario di test (sekali), bootstrap, gap closed (`6_evaluasi`)
-- [ ] Analisis kualitas pseudo-label, per ukuran tumor, kista
-- [ ] (Opsional) uji eksternal RSUA (anotasi sedikit: laporkan per kasus)
-- [ ] (Opsional) uji eksternal RCC-AID: unduh `metadata.csv` (patient_id), cek protokol anotasi, tambah split `external` di `infer.py`, bootstrap per pasien
-- [ ] Draft naskah .docx (ditunda; `knowledge.md` §8)
-- [ ] Penelusuran literatur sistematis 2023–2026 untuk Bab II (klaim "belum ada studi" harus dibuktikan)
+- [ ] Evaluasi seluruh model final di **74 CT uji internal** (sekali, setelah seluruh skenario inti terkunci), bootstrap 10.000× primer, uji permutasi Holm sekunder, NSD presisi resmi KiTS23, galat volume, & analisis eksploratif (kista, stratifikasi diameter tumor, bias ukuran)
+- [x] Draf Proposal v3 (`../proposal_v3_20261219/Proposal_TA_Cathleen_Gracia_v3_20261219.docx`, 40 hlm.) & daftar perbaikan v4 (`../proposal_v4_review/daftar_perbaikan_proposal_v4.md`, 15 temuan)
+- [ ] Terapkan 15 temuan perbaikan menuju Proposal v4 (termasuk audit HU nyata & 5 diagram) + isi placeholder kopembimbing/penguji
+- [ ] (Opsional) uji eksternal RSUA (bila izin etik tersedia) & skenario cadangan (`S-PLstab` 2-Tahap / `S-DyCON` / ablasi `fg=0.0` / `ResEnc M`)
 
 ## Verifikasi yang masih harus dilakukan (angka dari dokumen Cowork; PDF-nya kini ada di `paper/`)
 
@@ -84,6 +75,17 @@ Sudah diverifikasi pada data Cathleen (2026-11-28): 489 CT, 489 dengan tumor, 24
 
 ## Log
 
+- **2026-12-20 (sinkronisasi kode branch `new`, audit HU, Colab Pro L4, & daftar perbaikan v4)**
+  - Branch `new` commit `27fd94b` (`feat(code): implementasi metodologi SSL baru (PLstab, PLBalanced, BCP, AD-MT, CPS)`) lulus **100% uji modul + `smoke_test.py` CPU**.
+  - **Audit normalisasi HU nyata (`audit_norm_stats.json`)** selesai dijalankan di Colab L4: `Dataset502 plans` mean `104,71`, std `75,45`, p0,5 `−58,00`, p99,5 `316,00` HU; selisih 34 CT berlabel per *seed*: seed `42` (`Δmean −0,02`, `Δstd +5,22`, `Δp0,5 −13,00`, `Δp99,5 +10,00`), seed `8760` (`Δmean +3,62`, `Δstd +3,00`, `Δp0,5 −4,00`, `Δp99,5 −14,00`), seed `432` (`Δmean −2,21`, `Δstd +8,09`, `Δp0,5 −11,00`, `Δp99,5 +8,00` HU).
+  - **Training `2_10persen`** (*teacher* `S-10` baru) **sedang berjalan di Colab Pro L4** dengan W&B `jeremymattathiasmboe-ai-research/kits23-new`.
+  - **Daftar perbaikan Proposal v4** (`../proposal_v4_review/daftar_perbaikan_proposal_v4.md`) selesai disusun berdasarkan audit `.docx` v3 vs `rancangan_skenario_baru.md` vs kode `27fd94b` vs 5 diagram PNG: **15 temuan** (5 kritis/teknis: urutan Kode Semu `S-AD-MT`, istilah kotak acak `S-BCP`, ambang `>= 0,75`, penjelasan konvensi *loss* negatif nnU-Net Opsi A, hapus klaim lama `3,8 jam`; 5 penting termasuk memasukkan hasil audit HU nyata; 5 visual/diagram).
+  - PDF `Zhao2024_AD-MT.pdf` (`arXiv:2311.17325v2`, ECCV 2024; `2.213.825` byte) disalin & diverifikasi ke `paper/4_meanteacher_cps/`, serta 4 file dokumentasi (`paper/README.md`, `knowledge.md`, `progress.md`, `summary.md`) disinkronkan 100% dengan metodologi final.
+- **2026-12-20 (draf proposal v3)** `../proposal_v3_20261219/Proposal_TA_Cathleen_Gracia_v3_20261219.docx` (40 halaman, PDF `_review/v3_draft.pdf`) dibangun dari `daftar_perbaikan_proposal_v3.md` + `../rancangan_skenario_baru.md`. Skenario: S-100 (500 ep + referensi 1000 ep), S-10, S-PL, S-PLstab (skor kestabilan ST++, K=3 checkpoint, top 50%), S-PLrand, S-BCP, S-AD-MT, S-CPS; 3 subset (42/8760/432). S-PLu dihapus (rumus u buatan sendiri). Penulisan direview Codex `gpt-6.3-astra` (`_review/codex_r1.md`, ronde 2 `codex_r2.md`); temuan A1–A25/B1–B8 diterapkan, kecuali konversi istilah menyeluruh (voxel→voksel, loss→fungsi kerugian) tidak dilakukan. Diagram disederhanakan (`gambar/diagrams.py`). **Galat di daftar**: AD-MT Pancreas 20% tertulis 83,12 (Tabel 4 hlm.12); yang benar 82,61 vs BCP 82,91 (Tabel 3 hlm.10, Pancreas-NIH, V-Net); proposal memakai 82,61. Referensi baru: Zhao 2024 AD-MT (PDF di `paper/4_meanteacher_cps/`), Sun 2023 MTAN, Li & Qin 2026, Rahman 2026 ExiST, Holm 1979, Amin dkk. 2017 (AJCC; daftar editor ditulis dari ingatan, Crossref tanpa editor, perlu dicek). Placeholder tersisa: kopembimbing dan penguji.
+- **2026-12-19 (cek metode SSL 2024–2026)** 7 PDF arXiv dicek (ABD, AllSpark, UniMatch V2, SemiSAM+, DINO-Mix, Li & Qin ICML 2026, ExiST) + abstrak MTAN (PubMed 37718833); tabel di `knowledge.md` §4.1. Temuan: (1) metode TA bukan SOTA; metode baru kebanyakan 2D/MRI/citra alami/organ CT dan memakai foundation model. (2) MTAN (2023) sudah memakai Mean Teacher untuk ginjal, tumor, dan kista di KiTS19/KiTS21, sehingga klaim v2 "SSL di KiTS19 hanya menilai ginjal" (`content_bab2.py:49-53, 143`) perlu dikoreksi; proposal belum diubah. (3) Li & Qin 2026 mendukung 3 seed + checkpoint akhir. (4) ExiST relevan untuk analisis bias ukuran. Saran (belum diputuskan): tetap nnU-Net saja; jangan klaim SOTA. Atas permintaan Cathleen, 6 kandidat celah dicatat di `knowledge.md` §4.1 tanpa mengubah proposal. Usulan perbaikan metodologi [usulan, belum diputuskan]: (a) S-PLrand di 3 subset (+2 run); (b) tetapkan endpoint utama = Dice tumor S-PLu − S-10, perbandingan lain sekunder; (c) bootstrap gabungan 3 subset per CT; (d) analisis tanpa training: kurva retensi 25/50/75%, korelasi parsial u–Dice dengan volume dikendalikan, Dice kista pseudo-label terpilih; (e) opsional S-PLoracle seed 42. Jumlah CT per kelompok ukuran (d ≤4 / 4–7 / >7 cm): latih 177/103/62, validasi 34/23/16 (dihitung dari `case_stats.csv`; data uji tidak disentuh), sehingga IK per kelompok di data uji akan lebar.
+
+- **2026-12-15 (draf proposal v2)** `../proposal_v2_20261215/` (docx 32 halaman) dari review `../proposal_v1_20261213/review_dan_pengembangan_proposal.md`. Keputusan Cathleen: RCC-AID dihapus; MT/CPS diperbaiki sesuai review. Default (tidak dijawab): tambah S-PLrand (154 acak, seed 42), S-PL di 3 seed, analisis bias ukuran tumor (u vs volume, strata d ≤4/4–7/>7 cm) dan metrik kista; S-PLu++ tidak dimasukkan; nama penguji tetap placeholder. Rancangan v2 MT: derau independen di student dan teacher (Tarvainen 2017 hlm. 3), EMA α_t = min(1−1/(t+1), 0,99), 1/3 patch tanpa label di sekitar prediksi S-10. CPS: L_cps = Dice+BCE pada patch berlabel dan tanpa label (3D-CPS hlm. 5), derau independen A/B. **Kode belum diubah**: `config.SSL_LABELED_JSON` masih `labeled_25.json` dan dataset 506 masih 86+256 (bug, wajib diperbaiki sebelum S-MT/S-CPS); trainer MT/CPS belum sesuai rancangan v2. Referensi diverifikasi (12 ke versi terbit; Myronenko/Uhm/Stoica jadi 2024, Alonso-Monsalve jadi 2026 Scientific Reports; baru: Bai 2023, Yang 2023 UniMatch, Yang 2025 nnFilterMatch, Zhuang 2023, Jiang 2026). Angka S-PLu seed 432 (0,941/0,732/0,708) dari ringkasan GPU, belum ada di branch results.
+- **2026-12-13 (draf proposal v1)** Draf proposal ditulis di `../proposal_v1_20261213/` (docx 30 halaman, templat 2410, struktur Bab III mengikuti proposal Ryan, sitasi APA). Isi: skenario S-100, S-10, S-PL (seed 42), S-PLu, S-MT, S-CPS; lengan 25% tidak dimasukkan; tanpa kontrol acak (ditulis sebagai keterbatasan); RCC-AID ditandai kuning + komentar Word karena belum pasti. Subbab 3.4 Hasil Uji Awal memakai angka seed 42 (results/README) dan seed 8760/432 dari laporan GPU (belum dicek lokal; S-PLu seed 432 tertulis "berjalan"). Pembangun: `build/build.py` lalu `build/word_update.ps1`.
 - **2026-12-12 (preprocess hemat disk untuk seed 10%)** Disk server hampir penuh dan nnUNetv2_preprocess butuh ±25 GB per seed. `code/common/prep_reuse.py` (dipanggil `seed_10.py`): gambar dan label asli di-hardlink dari preprocessed Dataset501 (`config.PREP_REUSE_SOURCE`); label pseudo-label dibuat ulang lewat `DefaultPreprocessor.run_case` nnU-Net dengan normalisasi dan resample gambar dilewati; bbox/shape/properti dicek terhadap pkl 501. Uji mandiri di CPU dengan data sintetis dan preprocess nnU-Net asli sebagai pembanding: seg, class_locations, pkl identik. Wajib sebelum dipakai: `seed_10.py verify-reuse 509` di server (154 CT pseudo-label + 107 CT GT vs hasil nnUNetv2_preprocess).
 - **2026-12-12 (rencana pengulangan lengan 10%)** Bootstrap per pasien (73 CT val, 10.000 kali) dari Dice per CT: 3b-10% − 10% = +0,036 massa [+0,011; +0,066], +0,053 tumor [+0,017; +0,094]; 3b-25% − 25% = +0,002 [−0,016; +0,018] rata-rata. Diputuskan sebelum training: ulang lengan 10% dengan subset seed 8760 dan 432 (seed 42 = run lama; cadangan 4215), hanya baseline 10% dan 3b. Kode: `config.SEEDS_10`, dataset 510–513, `splits/labeled_10_s8760.json` dan `labeled_10_s432.json` (34 CT, 18 berkista, nested di 86), `code/3_pseudolabel/seed_10.py`. Diuji di CPU: seed 42 tereproduksi persis, uji mandiri `common.data`/`common.train` lulus, dry-run 510–513 benar; belum dijalankan di GPU. Repo: main hanya kode, hasil run di branch `results`.
 - **2026-12-11 s.d. 12-12 (pseudo-label, lengan 25% dan 10%)** Model 25% memprediksi 256 CT tanpa label (TTA mati); dibanding mask asli: Dice 0,939 / 0,754 / 0,707 (ginjal+massa / massa / tumor); skor u berkorelasi kuat dengan Dice (Spearman −0,79; val −0,78). 3a-25% (86 + 256 pseudo) = 0,940 / 0,751 / 0,738, lebih buruk dari 25% (ginjal −0,020, p < 0,01); 3b-25% (86 + 128 paling yakin) = 0,961 / 0,811 / 0,755, setara 25%. Karena celah 25%→100% hanya +0,016 tumor (p = 0,50), bimbingan memutuskan lengan 10%: 34 CT dipilih di dalam 86 (`splits/labeled_10.json`, nested, stratifikasi sama; file split lama tidak diubah). Hasil 73 CT val: 10% = 0,964 / 0,751 / 0,686 (celah ke 100%: massa +0,063, tumor +0,082, keduanya p < 0,01). Pseudo-label model 10% (308 CT): 0,938 / 0,688 / 0,622; 154 terpilih (u terkecil) 0,968 / 0,849 / 0,838 vs terbuang 0,908 / 0,526 / 0,407; Spearman −0,85. 3a-10% (34 + 308 pseudo) = 0,937 / 0,692 / 0,669, lebih buruk dari 10% (ginjal −0,028, massa −0,059, p < 0,001). **3b-10% (34 + 154 paling yakin) = 0,963 / 0,787 / 0,739: naik dari 10% (massa +0,036, tumor +0,053, p = 0,003) dan menutup 58% (massa) / 65% (tumor) celah 10%→100%; tidak berbeda signifikan dari 25% (tumor p = 0,32).** Kesimpulan sementara (fold 0, val): pseudo-label tanpa seleksi merugikan di kedua lengan; seleksi skor u menjadi pembeda. Belum: test, NSD/HD95, Mean Teacher/CPS. Disk: preprocess 503/504 dan cache uv/pip dihapus atas persetujuan (2026-12-11).
@@ -102,9 +104,10 @@ Sudah diverifikasi pada data Cathleen (2026-11-28): 489 CT, 489 dengan tumor, 24
 - **2026-11-26** (Cowork) rencana Plan A–F, detail teknis.
 - **2026-11-21 s.d. 11-22** (Cowork) laporan perubahan arah dan diagram awal.
 
-## Langkah berikutnya (usulan)
+## Langkah berikutnya
 
-1. Konfirmasi ke pembimbing: arah baru, paket skenario, peran Mean Teacher dan CPS, kriteria berhasil.
-2. Kerjakan `code/0_setup` (cek data, split, subset 86, dataset nnU-Net).
-3. Benchmark A6000 dan pilot epoch.
-4. Verifikasi angka yang paling menentukan (butir 1–3 dan 6) langsung dari PDF di `paper/`.
+1. Selesaikan training `2_10persen` (*teacher* `S-10` baru dengan 3 *checkpoint* `167`/`333`/`500`) di ketiga *seed* (`42`, `8760`, `432`) serta inferensi 3 *checkpoint* untuk skor stabilitas `S-PLstab`.
+2. Jalankan benchmark GPU 5–10 epoch pada $128^3$ untuk `S-BCP`, `S-AD-MT`, dan `S-CPS` guna memverifikasi durasi (< 140 detik/epoch) & *peak VRAM* sebelum membuka antrian penuh.
+3. Jalankan seluruh skenario inti *offline* (`S-PL`, `S-PLstab`, `S-PLrand` dengan `PLBalanced` 1:1) & *online* (`S-BCP`, `S-AD-MT`, `S-CPS`) + `S-100 (1000ep)`.
+4. Terapkan 15 temuan pada `../proposal_v4_review/daftar_perbaikan_proposal_v4.md` untuk membangun Proposal v4 dan lengkapi placeholder kopembimbing/penguji.
+5. Buka dan evaluasi **74 CT uji internal** hanya satu kali setelah seluruh model final selesai dan terkunci.
